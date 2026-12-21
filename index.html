@@ -13,22 +13,105 @@
   <link rel="stylesheet" href="./Lin Liu&#39;s Homepage_files/w3.css">
 
   <style>
+    :root {
+      --ink-primary: #18181b;
+      --ink-secondary: #4a4a55;
+      --ink-muted: #71717a;
+      --surface-subtle: #f7f8fa;
+      --border-light: #eaecef;
+      --link-color: #1d4ed8;
+      --link-hover: #1e3a8a;
+    }
+
     html {
       scroll-behavior: smooth;
     }
 
+    body {
+      color: var(--ink-primary);
+      background-color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+
     .w3-sidebar a {
-      font-family: "Roboto", sans-serif;
+      font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
 
     body, h1, h2, h3, h4, h5, h6, .w3-wide {
-      font-family: "Montserrat", sans-serif;
+      font-family: "Inter", "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    /* Section typography */
+    .w3-main h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111111;
+      letter-spacing: -0.015em;
+      padding-bottom: 10px;
+      margin: 0 0 20px;
+      border-bottom: 2px solid #eceef2;
+    }
+
+    .w3-main h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #27272a;
+      margin: 22px 0 10px;
+    }
+
+    .section-soft {
+      background-color: var(--surface-subtle);
+      border-radius: 10px;
+      margin: 8px 0;
     }
 
     /* Sidebar navigation */
+    #mySidebar {
+      border-right: 1px solid #efefef;
+      background-color: #ffffff;
+    }
+
+    .sidebar-brand {
+      padding: 20px 16px 8px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .sidebar-brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111111;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .sidebar-brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 3px 0 0;
+    }
+
+    #mySidebar .nav-list {
+      padding: 20px 0;
+    }
+
     #mySidebar .nav-link {
       color: #666666 !important;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 9px 16px !important;
       border-left: 3px solid transparent;
+      text-decoration: none !important;
       transition: background-color 0.15s ease, color 0.15s ease,
                   border-color 0.15s ease;
     }
@@ -36,7 +119,7 @@
     #mySidebar .nav-link:hover,
     #mySidebar .nav-link.active {
       color: #111111 !important;
-      background-color: #f1f1f1 !important;
+      background-color: #f3f4f6 !important;
       border-left-color: #111111;
     }
 
@@ -46,17 +129,326 @@
 
     /* Prevent fixed headers from covering anchor targets. */
     [id] {
-      scroll-margin-top: 16px;
+      scroll-margin-top: 20px;
+    }
+
+    /* Home / Hero section */
+    .profile-photo {
+      width: 80%;
+      max-width: 280px;
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+      border: 1px solid #eeeeee;
+    }
+
+    .profile-name {
+      font-size: 32px;
+      font-weight: 700;
+      color: #111111;
+      margin: 18px 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .profile-subtitle {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin: 0 0 20px;
+      font-weight: 500;
+    }
+
+    .profile-bio {
+      max-width: 780px;
+      margin: 0 auto 14px;
+      line-height: 1.75;
+      color: #2f2f37;
+      font-size: 15px;
+    }
+
+    .recruit-callout {
+      max-width: 780px;
+      margin: 14px auto 20px;
+      padding: 12px 16px;
+      background: var(--surface-subtle);
+      border-left: 3px solid #111111;
+      border-radius: 0 8px 8px 0;
+      text-align: left;
+      line-height: 1.7;
+      font-size: 14.5px;
+      color: #2f2f37;
+    }
+
+    .profile-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .profile-link-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #222222;
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 999px;
+      text-decoration: none !important;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .profile-link-btn:hover {
+      background: #111111;
+      border-color: #111111;
+      color: #ffffff;
+    }
+
+    /* Clean structured timeline lists (Education, Projects, Awards) */
+    .timeline-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 8px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 10px 4px;
+      border-bottom: 1px solid #f0f1f4;
+      line-height: 1.7;
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+    }
+
+    .timeline-date {
+      flex: 0 0 116px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #52525b;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .timeline-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 14.5px;
+      color: #27272a;
+    }
+
+    .inst-logo {
+      height: 30px;
+      vertical-align: middle;
+      margin-left: 8px;
+      border-radius: 3px;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      padding: 1px 8px;
+      margin-right: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #18181b;
+      background: #eceef2;
+      border-radius: 4px;
+      vertical-align: baseline;
+    }
+
+    /* News scrollable feed */
+    .news-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 6px 18px;
+      max-height: 268px;
+      overflow-y: auto;
+    }
+
+    .news-box::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .news-box::-webkit-scrollbar-thumb {
+      background: #d4d4d8;
+      border-radius: 999px;
+    }
+
+    .news-box::-webkit-scrollbar-thumb:hover {
+      background: #a1a1aa;
+    }
+
+    .news-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .news-item {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 9px 0;
+      border-bottom: 1px dashed #e4e6eb;
+      line-height: 1.6;
+      font-size: 14.5px;
+      color: #27272a;
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+    }
+
+    .news-date {
+      flex: 0 0 84px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #3f3f46;
+      background: #e9ebef;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .news-date-highlight {
+      background: #18181b;
+      color: #ffffff;
+    }
+
+    .news-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    /* Talk card */
+    .talk-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid #18181b;
+      border-radius: 8px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .talk-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .talk-title {
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .talk-abstract {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+      text-align: justify;
+    }
+
+    /* Services chips */
+    .service-row {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      padding: 14px 18px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+    }
+
+    .service-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #18181b;
+      padding-top: 3px;
+      white-space: nowrap;
+    }
+
+    .venue-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1 1 auto;
+    }
+
+    .venue-chip {
+      display: inline-block;
+      padding: 3px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #27272a;
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 999px;
+    }
+
+    /* People tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .people-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .people-table thead th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #52525b;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid #e2e5ea;
+      white-space: nowrap;
+    }
+
+    .people-table tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f0f1f4;
+      color: #27272a;
+      vertical-align: middle;
+      line-height: 1.5;
+    }
+
+    .people-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .people-table tbody tr:hover {
+      background: #fafafa;
     }
 
     /* Former students and interns */
     #people tr.former-member td,
     #people tr.former-member a {
-      color: #999999 !important;
+      color: #9ca3af !important;
     }
 
     #people tr.former-member a:hover {
-      color: #777777 !important;
+      color: #6b7280 !important;
     }
 
     /* Collapsible publication groups */
@@ -70,18 +462,18 @@
     }
 
     .publications-toolbar-note {
-      font-size: 13px;
-      color: #666666;
+      font-size: 13.5px;
+      color: var(--ink-muted);
     }
 
     .publications-toggle-btn {
-      padding: 5px 12px;
+      padding: 5px 13px;
       font-size: 13px;
       font-weight: 600;
-      color: #333333;
+      color: #27272a;
       background: #ffffff;
-      border: 1px solid #cccccc;
-      border-radius: 4px;
+      border: 1px solid #d4d4d8;
+      border-radius: 6px;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
@@ -104,28 +496,27 @@
       gap: 16px;
       padding: 12px 16px;
       color: #111111;
-      background: #f1f1f1;
+      background: #f3f4f6;
       border-left: 4px solid #111111;
+      border-radius: 0 6px 6px 0;
       cursor: pointer;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       list-style: none;
       user-select: none;
       transition: background-color 0.15s ease;
     }
 
-    .publication-group > summary::-webkit-details-marker,
-    .publication-subgroup > summary::-webkit-details-marker {
+    .publication-group > summary::-webkit-details-marker {
       display: none;
     }
 
     .publication-group > summary:hover,
     .publication-group > summary:focus-visible {
-      background: #dddddd;
+      background: #e5e7eb;
     }
 
-    .publication-group > summary:focus-visible,
-    .publication-subgroup > summary:focus-visible {
+    .publication-group > summary:focus-visible {
       outline: 2px solid #111111;
       outline-offset: 2px;
     }
@@ -133,7 +524,7 @@
     .publication-group > summary::after {
       content: "＋";
       flex: 0 0 auto;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 400;
       line-height: 1;
     }
@@ -154,8 +545,8 @@
       padding: 2px 8px;
       font-size: 12px;
       font-weight: 600;
-      color: #555555;
-      background: #e4e4e4;
+      color: #52525b;
+      background: #e4e4e7;
       border-radius: 999px;
       line-height: 1.4;
     }
@@ -164,78 +555,45 @@
       overflow: hidden;
     }
 
-    /* Research-direction filter pills for Recent Papers (2025-2026) */
+    /* Research-direction tabs for Recent Papers */
     .pub-filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 14px 4px 6px;
+      padding: 14px 4px 12px;
+      border-bottom: 1px solid #eceef2;
     }
 
     .pub-filter-btn {
-      padding: 5px 12px;
+      padding: 6px 13px;
       font-size: 13px;
       font-weight: 600;
-      color: #444444;
-      background: #f5f5f5;
-      border: 1px solid #dcdcdc;
+      color: #3f3f46;
+      background: #f4f5f7;
+      border: 1px solid #e0e2e7;
       border-radius: 999px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .pub-filter-btn:hover {
-      background: #e6e6e6;
+      background: #e6e8ed;
       color: #111111;
     }
 
     .pub-filter-btn.active {
-      background: #111111;
-      border-color: #111111;
+      background: #18181b;
+      border-color: #18181b;
       color: #ffffff;
     }
 
-    /* Nested research-direction subgroups inside Recent Papers */
-    .publication-subgroup {
-      margin: 14px 0 8px;
+    /* Category panels inside Recent Papers */
+    .pub-category-panel {
+      padding-top: 4px;
     }
 
-    .publication-subgroup.is-hidden {
+    .pub-category-panel.is-hidden {
       display: none;
-    }
-
-    .publication-subgroup > summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 9px 14px;
-      color: #222222;
-      background: #fafafa;
-      border-left: 3px solid #666666;
-      border-bottom: 1px solid #eaeaea;
-      cursor: pointer;
-      font-size: 15px;
-      font-weight: 700;
-      list-style: none;
-      user-select: none;
-      transition: background-color 0.15s ease;
-    }
-
-    .publication-subgroup > summary:hover {
-      background: #f0f0f0;
-    }
-
-    .publication-subgroup > summary::after {
-      content: "▸";
-      flex: 0 0 auto;
-      font-size: 14px;
-      color: #666666;
-      line-height: 1;
-    }
-
-    .publication-subgroup[open] > summary::after {
-      content: "▾";
     }
 
     /* Publication table layout */
@@ -243,18 +601,23 @@
       width: 100%;
       border: 0;
       border-spacing: 0;
-      border-collapse: separate;
+      border-collapse: collapse;
       margin-right: auto;
       margin-left: auto;
     }
 
-    .pub-table tr {
+    .pub-table tbody tr {
       background-color: #ffffff;
+      border-bottom: 1px solid #f0f1f4;
+    }
+
+    .pub-table tbody tr:last-child {
+      border-bottom: none;
     }
 
     .pub-img-cell {
-      padding: 16px 20px 16px 10px;
-      width: 280px;
+      padding: 16px 20px 16px 8px;
+      width: 278px;
       vertical-align: middle;
     }
 
@@ -263,25 +626,60 @@
       max-width: 100%;
       height: auto;
       display: block;
-      border: 1px solid #eeeeee;
-      border-radius: 4px;
+      border: 1px solid #eceef2;
+      border-radius: 6px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pub-table tbody tr:hover .pub-img-cell img {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
     }
 
     .pub-info-cell {
       padding: 14px 10px;
       vertical-align: middle;
+      font-size: 14.5px;
+      color: #27272a;
     }
 
     .pub-info-cell p {
       margin: 0;
-      line-height: 1.65;
+      line-height: 1.68;
+    }
+
+    .pub-info-cell em {
+      color: #3f3f46;
+      font-weight: 500;
     }
 
     papertitle {
       font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 28px;
+      padding: 20px 16px 32px;
+      border-top: 1px solid #eceef2;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
     }
 
     @media (max-width: 680px) {
+      .timeline-item,
+      .news-item {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .timeline-date,
+      .news-date {
+        flex: none;
+      }
+
       .pub-table,
       .pub-table tbody,
       .pub-table tr,
@@ -291,7 +689,7 @@
       }
 
       .pub-img-cell {
-        padding: 14px 8px 6px;
+        padding: 14px 4px 6px;
       }
 
       .pub-img-cell img {
@@ -300,7 +698,7 @@
       }
 
       .pub-info-cell {
-        padding: 4px 8px 16px;
+        padding: 4px 4px 16px;
       }
     }
 
@@ -328,13 +726,14 @@
 
 <!-- Sidebar/menu -->
 <nav class="w3-sidebar w3-bar-block w3-collapse w3-top"
-     style="z-index:3;width:130px"
+     style="z-index:3;width:150px"
      id="mySidebar"
      aria-label="Primary navigation">
-  <div class="w3-container w3-display-container w3-padding-16">
-    <h6><b>Welcome to Lin Liu's homepage.</b></h6>
+  <div class="sidebar-brand">
+    <p class="sidebar-brand-name">Lin Liu</p>
+    <p class="sidebar-brand-sub">Homepage</p>
   </div>
-  <div class="w3-padding-64 w3-large" style="font-weight:bold">
+  <div class="nav-list">
     <a href="#home" class="w3-bar-item w3-button nav-link">Home</a>
     <a href="#edu" class="w3-bar-item w3-button nav-link">Education</a>
     <a href="#news" class="w3-bar-item w3-button nav-link">News</a>
@@ -358,84 +757,169 @@
           aria-controls="mySidebar"
           aria-expanded="false"
           aria-label="Open navigation menu"><b>☰</b></button>
-  
 </header>
 
 <!-- Overlay effect when opening sidebar on small screens -->
 <div class="w3-overlay w3-hide-large" onclick="w3_close()" style="cursor:pointer" title="close side menu" id="myOverlay"></div>
 
 <!-- !PAGE CONTENT! -->
-<div class="w3-main" style="margin-left:150px">
+<div class="w3-main" style="margin-left:170px">
 
   <!-- Push down content on small screens -->
   <div class="w3-hide-large" style="margin-top:83px"></div>
 
 <!-- The Home Section -->
-    <div class="w3-container w3-center w3-padding-32" id="home">
-    	<img style="width: 80%;max-width: 320px" alt="profile photo" src="./Lin Liu&#39;s Homepage_files/photo2.png">
-    	<h1>Lin Liu</h1>
-	      <p class="w3-justify" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:800px">
-	       Currently, I am a Senior Researcher at Huawei CBG AI Lab, where I lead a small group working mainly on world models and AIGC. Before joining Huawei, I completed my PhD studies at the University of Science and Technology of China (USTC) and Shanghai AI Laboratory. During my studies, I interned at Noah's Ark Lab (supervised by Jianzhuang Liu), ByteDance (supervised by <a href="https://scholar.google.com/citations?user=ccmIGVgAAAAJ&amp;hl=zh-CN">Qiubo Chen</a>), and Tencent (supervised remotely by <a href="https://liuquande.github.io/">Quande Liu</a>). I work closely with <a href="https://shanxinyuan.github.io/">Shanxin Yuan</a>, <a href="https://stephenjia.github.io/">Xu Jia</a>, <a href="https://lingxixie.com/Home.html">Lingxi Xie</a>, Xiaopeng Zhang, Mingming Zhao, and <a href="https://scholar.google.com/citations?user=61b6eYkAAAAJ&amp;hl=en">Prof. Qi Tian</a>.
-	      </p>
-        <p class="w3-justify" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:800px">
-        If you are interested in internship or full-time positions in our group, or in collaborating with me, please feel free to contact me via email. (如果对来我们团队实习或全职工作感兴趣，欢迎发送邮件联系我: [hwcbgailab, at, 163, dot, com])
-        </p>
-	      <p class="w3-center">
-	       
-                        <a href="https://github.com/laulampaul" style="color: blue">Github</a> &nbsp;/&nbsp;
-	        <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=aliP2WYAAAAJ" style="color: blue">Google Scholar</a> &nbsp;/&nbsp;
-	        <a href="https://www.zhihu.com/people/a6e15fc4fc54002117c3f2dba289c19d" style="color: blue">Zhi Hu (知乎)</a>
-	      </p>
-        
+  <div class="w3-container w3-center w3-padding-32" id="home">
+    <img class="profile-photo" alt="Lin Liu profile photo" src="./Lin Liu&#39;s Homepage_files/photo2.png">
+    <h1 class="profile-name">Lin Liu</h1>
+    <p class="profile-subtitle">Senior Researcher · Huawei CBG AI Lab (AIGC Team Lead)</p>
+    <p class="w3-justify profile-bio">
+      Currently, I am a Senior Researcher at Huawei CBG AI Lab, where I lead a small group working mainly on world models and AIGC. Before joining Huawei, I completed my PhD studies at the University of Science and Technology of China (USTC) and Shanghai AI Laboratory. During my studies, I interned at Noah's Ark Lab (supervised by Jianzhuang Liu), ByteDance (supervised by <a href="https://scholar.google.com/citations?user=ccmIGVgAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Qiubo Chen</a>), and Tencent (supervised remotely by <a href="https://liuquande.github.io/" target="_blank" rel="noopener noreferrer">Quande Liu</a>). I work closely with <a href="https://shanxinyuan.github.io/" target="_blank" rel="noopener noreferrer">Shanxin Yuan</a>, <a href="https://stephenjia.github.io/" target="_blank" rel="noopener noreferrer">Xu Jia</a>, <a href="https://lingxixie.com/Home.html" target="_blank" rel="noopener noreferrer">Lingxi Xie</a>, Xiaopeng Zhang, Mingming Zhao, and <a href="https://scholar.google.com/citations?user=61b6eYkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Prof. Qi Tian</a>.
+    </p>
+    <div class="recruit-callout">
+      If you are interested in internship or full-time positions in our group, or in collaborating with me, please feel free to contact me via email. (如果对来我们团队实习或全职工作感兴趣，欢迎发送邮件联系我：<code>[hwcbgailab, at, 163, dot, com]</code>)
+    </div>
+    <div class="profile-links">
+      <a class="profile-link-btn" href="https://github.com/laulampaul" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="profile-link-btn" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=aliP2WYAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      <a class="profile-link-btn" href="https://www.zhihu.com/people/a6e15fc4fc54002117c3f2dba289c19d" target="_blank" rel="noopener noreferrer">Zhihu (知乎)</a>
+    </div>
   </div>
 
-<!-- The education Section -->
+<!-- The Education Section -->
   <div class="w3-container w3-padding-32" id="edu">
     <h2>Education and Internship Experience</h2>
-	  
-  <!-- Work & Internship List -->
-  <h3>Work & Internship Experience</h3>
-  <ul style="line-height: 1.8;">
-    <li>2024 - Present &nbsp;&nbsp; <b>Senior Researcher</b>, Huawei CBG AI Lab (AIGC Team Lead). <img src="logos/huawei_logo.jpg" alt="Huawei" style="height: 35px; vertical-align: middle; margin-left: 8px;"></li>
-    <li>2024 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>Research Intern</b>, Tencent, supervised remotely by <a href="https://liuquande.github.io/">Quande Liu</a>. <img src="logos/tencent_logo.jpg" alt="Tencent" style="height: 40px; vertical-align: middle; margin-left: 8px;"></li>
-    <li>2021 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>Research Intern</b>, ByteDance, supervised by <a href="https://scholar.google.com/citations?user=ccmIGVgAAAAJ&amp;hl=zh-CN">Qiubo Chen</a>. <img src="logos/bytedance_logo.jpg" alt="ByteDance" style="height: 40px; vertical-align: middle; margin-left: 8px;"></li>
-    <li>2019 - 2020 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>Research Intern</b>, Noah's Ark Lab, supervised by Jianzhuang Liu. <img src="logos/noah_logo.jpg" alt="Noah's Ark Lab" style="height: 40px; vertical-align: middle; margin-left: 8px;"></li>
-  </ul>
 
-  <!-- Education List -->
-  <h3>Education</h3>
-  <ul style="line-height: 1.8;">
-    <li>2019 - 2024 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>Graduate student (PhD)</b>, <a href="https://www.ustc.edu.cn/">USTC (中国科学技术大学)</a> and Shanghai AI Laboratory. Supervised by Qi Tian, Yanfeng Wang, and Houqiang Li. <img src="logos/ustc_logo.jpg" alt="USTC" style="height: 40px; vertical-align: middle; margin-left: 8px;"> <img src="logos/shlab_logo.jpg" alt="Shanghai AI Lab" style="height: 40px; vertical-align: middle; margin-left: 4px;"></li>
-    <li>2015 - 2019 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>Undergraduate student</b>, Department of Information Security, <a href="https://www.ustc.edu.cn/">USTC</a>, supervised by <a href="http://staff.ustc.edu.cn/~qling/">Qiang Ling</a>. <img src="logos/ustc_logo.jpg" alt="USTC" style="height: 40px; vertical-align: middle; margin-left: 8px;"></li>
-    <li>2012 - 2015 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>High School student</b>, <a href="https://www.zsjz.zsedu.cn">Sun Yat-sen Memorial Secondary School</a>. <img src="logos/sys_school_logo.jpg" alt="Sun Yat-sen Memorial Secondary School" style="height: 40px; vertical-align: middle; margin-left: 8px;"></li>
-  </ul>
-	  
- </div>
+    <!-- Work & Internship List -->
+    <h3>Work &amp; Internship Experience</h3>
+    <ul class="timeline-list">
+      <li class="timeline-item">
+        <span class="timeline-date">2024 – Present</span>
+        <span class="timeline-body"><b>Senior Researcher</b>, Huawei CBG AI Lab (AIGC Team Lead). <img class="inst-logo" src="logos/huawei_logo.jpg" alt="Huawei"></span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2024</span>
+        <span class="timeline-body"><b>Research Intern</b>, Tencent, supervised remotely by <a href="https://liuquande.github.io/" target="_blank" rel="noopener noreferrer">Quande Liu</a>. <img class="inst-logo" src="logos/tencent_logo.jpg" alt="Tencent"></span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2021</span>
+        <span class="timeline-body"><b>Research Intern</b>, ByteDance, supervised by <a href="https://scholar.google.com/citations?user=ccmIGVgAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Qiubo Chen</a>. <img class="inst-logo" src="logos/bytedance_logo.jpg" alt="ByteDance"></span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2019 – 2020</span>
+        <span class="timeline-body"><b>Research Intern</b>, Noah's Ark Lab, supervised by Jianzhuang Liu. <img class="inst-logo" src="logos/noah_logo.jpg" alt="Noah's Ark Lab"></span>
+      </li>
+    </ul>
+
+    <!-- Education List -->
+    <h3>Education</h3>
+    <ul class="timeline-list">
+      <li class="timeline-item">
+        <span class="timeline-date">2019 – 2024</span>
+        <span class="timeline-body"><b>Graduate Student (PhD)</b>, <a href="https://www.ustc.edu.cn/" target="_blank" rel="noopener noreferrer">USTC (中国科学技术大学)</a> and Shanghai AI Laboratory. Supervised by Qi Tian, Yanfeng Wang, and Houqiang Li. <img class="inst-logo" src="logos/ustc_logo.jpg" alt="USTC"> <img class="inst-logo" src="logos/shlab_logo.jpg" alt="Shanghai AI Lab" style="margin-left: 4px;"></span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2015 – 2019</span>
+        <span class="timeline-body"><b>Undergraduate Student</b>, Department of Information Security, <a href="https://www.ustc.edu.cn/" target="_blank" rel="noopener noreferrer">USTC</a>, supervised by <a href="http://staff.ustc.edu.cn/~qling/" target="_blank" rel="noopener noreferrer">Qiang Ling</a>. <img class="inst-logo" src="logos/ustc_logo.jpg" alt="USTC"></span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2012 – 2015</span>
+        <span class="timeline-body"><b>High School Student</b>, <a href="https://www.zsjz.zsedu.cn" target="_blank" rel="noopener noreferrer">Sun Yat-sen Memorial Secondary School</a>. <img class="inst-logo" src="logos/sys_school_logo.jpg" alt="Sun Yat-sen Memorial Secondary School"></span>
+      </li>
+    </ul>
+  </div>
 
 <!-- The News Section -->
-  <h2 id="news"> &nbsp; News</h2>
-  <div class="w3-container w3-light-grey w3-padding-32" style="overflow: scroll; height: 200px;">
-	  <p></p><li>Jun. 2026 - Our paper Liveavatar and FineEdit are accepted by ECCV 2026, see you in Sweden!</li><p></p>
-	  <p></p><li>May 2026 - Our paper <a href="https://arxiv.org/abs/2604.10954v1">FineEdit</a> and <a href="https://arxiv.org/abs/2605.23192">ORVE</a> are released, bbox to edit anything you want.</li><p></p>
-	  <p></p><li>Feb.2026 - Three papers has been accepted by CVPR 2026 !</li><p></p>
-	  <p></p><li>Nov.2025 - One paper has been accepted by AAAI 2026, see you in Singapore !</li><p></p>
-	  <p></p><li>Welcome to follow our latest AIGC paper O-Disco-edit , Bind-your-avatar, MEPG and RASA !!</li><p></p>
-	  <p></p><li>Feb.2024 -   One paper has been accepted by TCSVT 2025 ! </li><p></p>
-    <p></p><li>Feb.2024 -   One paper has been accepted by TMM 2024 ! </li><p></p>
-   <p></p><li>Nov.2022 -   One paper has been accepted by AAAI 2023 ! </li><p></p>
-    <p></p><li>Nov.2022 -   One paper has been accepted by TCSVT 2022 ! </li><p></p>
-   <p></p><li>Apr.2022 -   We get the 5th place in the Night Photography Rendering Challenge and 3rd place in the HDR Challenge in <a href="https://data.vision.ee.ethz.ch/cvl/ntire22/"></a>NTIRE 22 !</li><p></p>
-   <p></p><li>Dec.2021 -   One paper has been accepted by AAAI 2022 !</li><p></p>
-    <p></p><li>Sep.2021 -   One paper has been accepted by TPAMI 2021 !</li><p></p>
-     <p></p><li> Aug.2021 - We take the second place on ByteDance Camp 2021.</li><p></p>
-     <p></p><li> Oct.2020 -  I obtain the National Scholarship of China for guaduate students.</li><p></p>
-      <p></p><li> Sep.2020 - One paper has been accepted by <a href="https://nips.cc/Conferences/2020">NeurIPS 2020</a> !</li><p></p>
-      <p></p><li> Sep. 2020 - I join EI Innovation Lab, Cloud BU, Huawei as a student research intern.</li><p></p>
-      <p></p><li> Jul. 2020 - One paper has been accepted by <a href="https://eccv2020.eu/accepted-papers/">ECCV 2020</a>.</li><p></p> 
-      <p></p><li> Feb. 2020 - One paper has been accepted by <a href="http://openaccess.thecvf.com/menu.py">CVPR 2020</a>.</li><p></p>
-      <p></p><li> Dec. 2019 - Our image demoireing algorithm obtains a patent.</li><p></p>
-      <p></p><li> Jun. 2019 - I obtain the excellent graduation thesis price of the USTC !</li><p></p>
-      <p></p><li> Jan. 2019 - I join Huawei Noah's Ark Lab as a research intern.</li><p></p>
+  <div class="w3-container w3-padding-32" id="news">
+    <h2>News</h2>
+    <div class="news-box">
+      <ul class="news-list">
+        <li class="news-item">
+          <span class="news-date news-date-highlight">Jun. 2026</span>
+          <span class="news-text">Our papers <b>Live Avatar</b> and <b>FineEdit</b> are accepted by ECCV 2026, see you in Sweden!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date news-date-highlight">May 2026</span>
+          <span class="news-text">Our papers <a href="https://arxiv.org/abs/2604.10954v1" target="_blank" rel="noopener noreferrer">FineEdit</a> and <a href="https://arxiv.org/abs/2605.23192" target="_blank" rel="noopener noreferrer">ORVE</a> are released — bbox to edit anything you want.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date news-date-highlight">Feb. 2026</span>
+          <span class="news-text">Three papers have been accepted by CVPR 2026!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Nov. 2025</span>
+          <span class="news-text">One paper has been accepted by AAAI 2026, see you in Singapore!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Highlight</span>
+          <span class="news-text">Welcome to follow our latest AIGC papers: O-DisCo-Edit, Bind-Your-Avatar, MEPG, and RASA!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Feb. 2024</span>
+          <span class="news-text">One paper has been accepted by TCSVT 2025!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Feb. 2024</span>
+          <span class="news-text">One paper has been accepted by TMM 2024!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Nov. 2022</span>
+          <span class="news-text">One paper has been accepted by AAAI 2023!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Nov. 2022</span>
+          <span class="news-text">One paper has been accepted by TCSVT 2022!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Apr. 2022</span>
+          <span class="news-text">We won the 5th place in the Night Photography Rendering Challenge and 3rd place in the HDR Challenge at <a href="https://data.vision.ee.ethz.ch/cvl/ntire22/" target="_blank" rel="noopener noreferrer">NTIRE 22</a>!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Dec. 2021</span>
+          <span class="news-text">One paper has been accepted by AAAI 2022!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Sep. 2021</span>
+          <span class="news-text">One paper has been accepted by TPAMI 2021!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Aug. 2021</span>
+          <span class="news-text">We took the 2nd place in ByteDance Camp 2021.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Oct. 2020</span>
+          <span class="news-text">I obtained the National Scholarship of China for graduate students.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Sep. 2020</span>
+          <span class="news-text">One paper has been accepted by <a href="https://nips.cc/Conferences/2020" target="_blank" rel="noopener noreferrer">NeurIPS 2020</a>!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Sep. 2020</span>
+          <span class="news-text">I joined EI Innovation Lab, Cloud BU, Huawei as a student research intern.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Jul. 2020</span>
+          <span class="news-text">One paper has been accepted by <a href="https://eccv2020.eu/accepted-papers/" target="_blank" rel="noopener noreferrer">ECCV 2020</a>.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Feb. 2020</span>
+          <span class="news-text">One paper has been accepted by <a href="http://openaccess.thecvf.com/menu.py" target="_blank" rel="noopener noreferrer">CVPR 2020</a>.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Dec. 2019</span>
+          <span class="news-text">Our image demoireing algorithm obtained a patent.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Jun. 2019</span>
+          <span class="news-text">I obtained the Excellent Graduation Thesis Award of USTC!</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Jan. 2019</span>
+          <span class="news-text">I joined Huawei Noah's Ark Lab as a research intern.</span>
+        </li>
+      </ul>
+    </div>
   </div>
    
   <div class="w3-container w3-padding-32" id="publications">
@@ -462,23 +946,16 @@
       <div class="publication-content">
 
         <div class="pub-filter-bar" role="tablist" aria-label="Filter recent papers by research direction">
-          <button type="button" class="pub-filter-btn active" data-category="all">All (21)</button>
-          <button type="button" class="pub-filter-btn" data-category="editing">Image &amp; Video Editing (7)</button>
-          <button type="button" class="pub-filter-btn" data-category="avatar">Avatar &amp; Portrait Video (3)</button>
-          <button type="button" class="pub-filter-btn" data-category="generation">Unified &amp; Image Generation (3)</button>
-          <button type="button" class="pub-filter-btn" data-category="llm">LLM Post-Training &amp; Agents (3)</button>
-          <button type="button" class="pub-filter-btn" data-category="perception">Visual Perception &amp; Video Understanding (3)</button>
-          <button type="button" class="pub-filter-btn" data-category="compression">Compression &amp; Wireless AI (2)</button>
+          <button type="button" class="pub-filter-btn active" role="tab" aria-selected="true" data-category="editing">Image &amp; Video Editing (7)</button>
+          <button type="button" class="pub-filter-btn" role="tab" aria-selected="false" data-category="avatar">Avatar &amp; Portrait Video (3)</button>
+          <button type="button" class="pub-filter-btn" role="tab" aria-selected="false" data-category="generation">Unified &amp; Image Generation (3)</button>
+          <button type="button" class="pub-filter-btn" role="tab" aria-selected="false" data-category="llm">LLM Post-Training &amp; Agents (3)</button>
+          <button type="button" class="pub-filter-btn" role="tab" aria-selected="false" data-category="perception">Visual Perception &amp; Video Understanding (3)</button>
+          <button type="button" class="pub-filter-btn" role="tab" aria-selected="false" data-category="compression">Video Compression &amp; Wireless AI (2)</button>
         </div>
 
-        <!-- Subcategory 1: Image & Video Editing -->
-        <details class="publication-subgroup" data-category="editing" open>
-          <summary>
-            <span class="pub-summary-title">
-              Image &amp; Video Editing
-              <span class="pub-count-badge">7</span>
-            </span>
-          </summary>
+        <!-- Subcategory 1: Image & Video Editing (default visible) -->
+        <div class="pub-category-panel" role="tabpanel" data-category="editing">
           <table class="pub-table">
             <tbody>
 
@@ -636,16 +1113,10 @@
 
             </tbody>
           </table>
-        </details>
+        </div>
 
         <!-- Subcategory 2: Avatar & Portrait Video Generation -->
-        <details class="publication-subgroup" data-category="avatar" open>
-          <summary>
-            <span class="pub-summary-title">
-              Avatar &amp; Portrait Video Generation
-              <span class="pub-count-badge">3</span>
-            </span>
-          </summary>
+        <div class="pub-category-panel is-hidden" role="tabpanel" data-category="avatar">
           <table class="pub-table">
             <tbody>
 
@@ -716,16 +1187,10 @@
 
             </tbody>
           </table>
-        </details>
+        </div>
 
         <!-- Subcategory 3: Unified Multimodal & Image Generation -->
-        <details class="publication-subgroup" data-category="generation" open>
-          <summary>
-            <span class="pub-summary-title">
-              Unified Multimodal &amp; Image Generation
-              <span class="pub-count-badge">3</span>
-            </span>
-          </summary>
+        <div class="pub-category-panel is-hidden" role="tabpanel" data-category="generation">
           <table class="pub-table">
             <tbody>
 
@@ -794,16 +1259,10 @@
 
             </tbody>
           </table>
-        </details>
+        </div>
 
         <!-- Subcategory 4: LLM Post-Training & Agents -->
-        <details class="publication-subgroup" data-category="llm" open>
-          <summary>
-            <span class="pub-summary-title">
-              LLM Post-Training &amp; Agents
-              <span class="pub-count-badge">3</span>
-            </span>
-          </summary>
+        <div class="pub-category-panel is-hidden" role="tabpanel" data-category="llm">
           <table class="pub-table">
             <tbody>
 
@@ -870,16 +1329,10 @@
 
             </tbody>
           </table>
-        </details>
+        </div>
 
         <!-- Subcategory 5: Visual Perception & Video Understanding -->
-        <details class="publication-subgroup" data-category="perception" open>
-          <summary>
-            <span class="pub-summary-title">
-              Visual Perception &amp; Video Understanding
-              <span class="pub-count-badge">3</span>
-            </span>
-          </summary>
+        <div class="pub-category-panel is-hidden" role="tabpanel" data-category="perception">
           <table class="pub-table">
             <tbody>
 
@@ -945,16 +1398,10 @@
 
             </tbody>
           </table>
-        </details>
+        </div>
 
         <!-- Subcategory 6: Video Compression & Wireless AI -->
-        <details class="publication-subgroup" data-category="compression" open>
-          <summary>
-            <span class="pub-summary-title">
-              Video Compression &amp; Wireless AI
-              <span class="pub-count-badge">2</span>
-            </span>
-          </summary>
+        <div class="pub-category-panel is-hidden" role="tabpanel" data-category="compression">
           <table class="pub-table">
             <tbody>
 
@@ -1000,7 +1447,7 @@
 
             </tbody>
           </table>
-        </details>
+        </div>
 
       </div>
     </details>
@@ -1392,234 +1839,252 @@
 <!-- The Projects Section -->
   <div class="w3-container w3-padding-32" id="projects">
     <h2>Projects or Competitions</h2>
-          <p></p><li>2022, the <b>5th place</b>, in the Night Photography Rendering Challenge in NTIRE 22</li><p></p>
-          <p></p><li>2022, the <b>3rd place</b>, in the HDR Challenge in NTIRE 22</li><p></p>
-          <p></p><li>08/2021, the <b>2nd place</b>, Low-light video enhancement using 3D curve estimation at <a href="https://live.photoplus.cn/live/63034053?accessFrom=live#/list">ByteDance Summer Camp 2021</a> .</li><p></p>
-
-          <p></p><li>10/2022, the <b>4th place</b>, <a href="https://arxiv.org/abs/2306.06125" target="_blank" rel="noopener noreferrer">FlowMat Transformer</a> at <a href="https://www.datafountain.cn/competitions/574/ranking">the 3rd Wireless AI Competition</a> .</li><p></p>
-
+    <ul class="timeline-list">
+      <li class="timeline-item">
+        <span class="timeline-date">10/2022</span>
+        <span class="timeline-body"><span class="rank-badge">4th Place</span> <a href="https://arxiv.org/abs/2306.06125" target="_blank" rel="noopener noreferrer">FlowMat Transformer</a> at <a href="https://www.datafountain.cn/competitions/574/ranking" target="_blank" rel="noopener noreferrer">the 3rd Wireless AI Competition</a>.</span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2022</span>
+        <span class="timeline-body"><span class="rank-badge">3rd Place</span> HDR Challenge in NTIRE 2022.</span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2022</span>
+        <span class="timeline-body"><span class="rank-badge">5th Place</span> Night Photography Rendering Challenge in NTIRE 2022.</span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">08/2021</span>
+        <span class="timeline-body"><span class="rank-badge">2nd Place</span> Low-light video enhancement using 3D curve estimation at <a href="https://live.photoplus.cn/live/63034053?accessFrom=live#/list" target="_blank" rel="noopener noreferrer">ByteDance Summer Camp 2021</a>.</span>
+      </li>
+    </ul>
   </div>
-  
-  <!-- The Talks Section -->
-  <div class="w3-container w3-light-grey w3-padding-32" id="talks">
+
+<!-- The Talks Section -->
+  <div class="w3-container w3-padding-32 section-soft" id="talks">
     <h2>Talks</h2>
-	   <p></p><li> 06/2021, "<a href="https://data.vision.ee.ethz.ch/cvl/ntire21/slides/cvpr_workshop-v3_Huawei_talk.pptx">Challenges and Solutions for Intelligent Image Restoration</a>" at <a href="https://data.vision.ee.ethz.ch/cvl/ntire21/">NTIRE 2021</a> .</li><p></p>
-                   <p>Abstract: In recent years, with the development of deep learning, image restoration and enhancement, such as image denoising and image super-resolution, have attracted more and more attention. This talk will focus on the challenges faced by image restoration and propose some solutions: 1) For the problem that real data is difficult to obtain, we introduce methods of synthesizing more real data, self-supervised learning, and fine-tuning using pre-trained models. 2) For the existing models have limited in mining useful information, we first introduce the concept of ‘guidance restoration’, then introduce some self-guidance and external-guidance methods. 3) At last, we introduce some video or burst methods for image restoration.
-                   </p>
-	<!--    <p></p><li> 05/2020, "<a href=" "> Edge AI: Progress and Future Directions</a>" at <a href="https://www.qbitai.com/"> <strong>QbitAI</strong></a> using <a href="https://www.bilibili.com/"><strong>bilibili</strong></a>.</li><p></p>-->
+    <div class="talk-card">
+      <div class="talk-header">
+        <span class="news-date">06/2021</span>
+        <span class="talk-title"><a href="https://data.vision.ee.ethz.ch/cvl/ntire21/slides/cvpr_workshop-v3_Huawei_talk.pptx" target="_blank" rel="noopener noreferrer">Challenges and Solutions for Intelligent Image Restoration</a></span>
+        <span>at <a href="https://data.vision.ee.ethz.ch/cvl/ntire21/" target="_blank" rel="noopener noreferrer">NTIRE 2021</a></span>
+      </div>
+      <p class="talk-abstract">
+        <b>Abstract:</b> In recent years, with the development of deep learning, image restoration and enhancement, such as image denoising and image super-resolution, have attracted more and more attention. This talk will focus on the challenges faced by image restoration and propose some solutions: 1) For the problem that real data is difficult to obtain, we introduce methods of synthesizing more real data, self-supervised learning, and fine-tuning using pre-trained models. 2) For the existing models have limited in mining useful information, we first introduce the concept of ‘guidance restoration’, then introduce some self-guidance and external-guidance methods. 3) At last, we introduce some video or burst methods for image restoration.
+      </p>
+    </div>
   </div>
- <!-- The People Section -->
 
-	
-<div class="w3-container w3-padding-32" id="people">
+<!-- The People Section -->
+  <div class="w3-container w3-padding-32" id="people">
     <h2>Collaborative Researchers, Students &amp; Interns</h2>
 
     <h3>Collaborative Researchers</h3>
-    <table>
-        <tr>
-            <td><b>Name</b></td>
-            <td><b>Position</b></td>
-            <td><b>Affiliation</b></td>
-            <td><b>Homepage</b></td>
-            <td><b>Research Area</b></td>
-        </tr>
-
-        <tr>
-            <td>Lingxi Xie</td>
+    <div class="table-wrap">
+      <table class="people-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Position</th>
+            <th>Affiliation</th>
+            <th>Homepage</th>
+            <th>Research Area</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Lingxi Xie</b></td>
             <td>Senior Researcher</td>
             <td>Huawei</td>
-            <td>
-                <a href="https://scholar.google.com/citations?user=EEMm7hwAAAAJ&amp;hl=en"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Google Scholar
-                </a>
-            </td>
+            <td><a href="https://scholar.google.com/citations?user=EEMm7hwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></td>
             <td>Computer Vision, Video Understanding</td>
-        </tr>
-
-        <tr>
-            <td>Xiaopeng Zhang</td>
+          </tr>
+          <tr>
+            <td><b>Xiaopeng Zhang</b></td>
             <td>Senior Researcher</td>
             <td>Huawei</td>
-            <td>
-                <a href="https://scholar.google.com/citations?user=Ud6aBAcAAAAJ&amp;hl=zh-CN"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Google Scholar
-                </a>
-            </td>
+            <td><a href="https://scholar.google.com/citations?user=Ud6aBAcAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a></td>
             <td>AIGC, VLM, World Model</td>
-        </tr>
-
-        <tr>
-            <td>Haohang Xu</td>
+          </tr>
+          <tr>
+            <td><b>Xu Jia</b></td>
+            <td>Professor</td>
+            <td>Dalian University of Technology</td>
+            <td><a href="https://stephenjia.github.io/" target="_blank" rel="noopener noreferrer">Homepage</a></td>
+            <td>Computer Vision, GenAI, Physical AI</td>
+          </tr>
+          <tr>
+            <td><b>Haohang Xu</b></td>
             <td>Assistant Professor</td>
             <td>East China Normal University</td>
-            <td>
-                <a href="https://scholar.google.com/citations?hl=en&amp;user=9nqZkmUAAAAJ&amp;view_op=list_works&amp;sortby=pubdate"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Google Scholar
-                </a>
-            </td>
+            <td><a href="https://scholar.google.com/citations?hl=en&amp;user=9nqZkmUAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer">Google Scholar</a></td>
             <td>AIGC, Representation Learning</td>
-        </tr>
-
-        <tr>
-            <td>Jiangtong Tan</td>
+          </tr>
+          <tr>
+            <td><b>Jiangtong Tan</b></td>
             <td>Researcher</td>
             <td>Huawei</td>
-            <td>
-                <a href="https://openreview.net/profile?id=~Jiangtong_Tan1"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    OpenReview
-                </a>
-            </td>
+            <td><a href="https://openreview.net/profile?id=~Jiangtong_Tan1" target="_blank" rel="noopener noreferrer">OpenReview</a></td>
             <td>Image Generation</td>
-        </tr>
-    </table>
-
-    <br>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <h3>Students &amp; Interns</h3>
-    <table>
-        <tr>
-            <td><b>Name</b></td>
-            <td><b>Position</b></td>
-            <td><b>Duration (Year)</b></td>
-            <td><b>Background</b></td>
-            <td><b>Research Area</b></td>
-        </tr>
-
-        <!-- Current students and interns -->
-
-        <tr>
-            <td>Yuqing Chen</td>
+    <div class="table-wrap">
+      <table class="people-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Position</th>
+            <th>Duration (Year)</th>
+            <th>Background</th>
+            <th>Research Area</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Current students and interns -->
+          <tr>
+            <td><b>Yuqing Chen</b></td>
             <td>Research Intern</td>
-            <td>2025 - now</td>
+            <td>2025 – now</td>
             <td>PhD student at Tsinghua University</td>
             <td>Video Editing</td>
-        </tr>
-
-        
-
-        <tr>
-            <td>Han Jiang</td>
+          </tr>
+          <tr>
+            <td><b>Han Jiang</b></td>
             <td>Research Intern</td>
-            <td>2026 - now</td>
+            <td>2026 – now</td>
             <td>PhD student at Xi'an Jiaotong University</td>
             <td>AIGC Agent</td>
-        </tr>
-
-        <tr>
-            <td>
-                <a href="https://openreview.net/profile?id=~Wanru_Cheng3"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Wanru Cheng
-                </a>
-            </td>
+          </tr>
+          <tr>
+            <td><b><a href="https://libaolu312.github.io/" target="_blank" rel="noopener noreferrer">Baolu Li</a></b></td>
             <td>Research Intern</td>
-            <td>2026 - now</td>
-            <td>Undergraduate student at the University of Toronto</td>
-            <td>To be updated</td>
-        </tr>
-
-        <tr>
-            <td>
-                <a href="https://libaolu312.github.io/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Baolu Li
-                </a>
-            </td>
-            <td>Research Intern</td>
-            <td>2026 - now</td>
+            <td>2026 – now</td>
             <td>PhD student at Dalian University of Technology</td>
             <td>Video/Image Generation, World Model</td>
-        </tr>
+          </tr>
+          <tr>
+            <td><b>Yihan Sun</b></td>
+            <td>Research Intern</td>
+            <td>2026 – now</td>
+            <td>Tsinghua University</td>
+            <td>Embodied AI</td>
+          </tr>
 
-        <!-- Former students and interns -->
-
-		<tr class="former-member">
+          <!-- Former students and interns -->
+          <tr class="former-member">
+            <td><a href="https://openreview.net/profile?id=~Wanru_Cheng3" target="_blank" rel="noopener noreferrer">Wanru Cheng</a></td>
+            <td>Research Intern</td>
+            <td>2026</td>
+            <td>Undergraduate student at the University of Toronto</td>
+            <td>To be updated</td>
+          </tr>
+          <tr class="former-member">
             <td>Zhihan Xiao</td>
             <td>Research Intern</td>
-            <td>2025 - 2026</td>
+            <td>2025 – 2026</td>
             <td>Master student at Tsinghua University</td>
             <td>Video Editing / AIGC Agent</td>
-        </tr>
-		
-        <tr class="former-member">
+          </tr>
+          <tr class="former-member">
             <td>Yubo Huang</td>
             <td>Collaborative Student</td>
-            <td>2025 - 2026</td>
+            <td>2025 – 2026</td>
             <td>Master student at USTC</td>
             <td>Audio-Video Processing &amp; Generation</td>
-        </tr>
-
-        <tr class="former-member">
+          </tr>
+          <tr class="former-member">
             <td>Yan Li</td>
             <td>Research Intern</td>
-            <td>2025 - 2026</td>
+            <td>2025 – 2026</td>
             <td>PhD student at HKUST</td>
             <td>Image/Video Editing</td>
-        </tr>
-
-        <tr class="former-member">
+          </tr>
+          <tr class="former-member">
             <td>Yixin Gao</td>
             <td>Research Intern</td>
-            <td>2025 - 2026</td>
+            <td>2025 – 2026</td>
             <td>PhD student at USTC</td>
             <td>Video Editing/Compression</td>
-        </tr>
-
-        <tr class="former-member">
-            <td>
-                <a href="https://openreview.net/profile?id=~Jiangtong_Tan1"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Jiangtong Tan
-                </a>
-            </td>
+          </tr>
+          <tr class="former-member">
+            <td><a href="https://openreview.net/profile?id=~Jiangtong_Tan1" target="_blank" rel="noopener noreferrer">Jiangtong Tan</a></td>
             <td>Research Intern</td>
             <td>2025</td>
             <td>MSc student at USTC</td>
             <td>Image Generation</td>
-        </tr>
-
-        <tr class="former-member">
+          </tr>
+          <tr class="former-member">
             <td>Tianrui Pan</td>
             <td>Research Intern</td>
             <td>2025</td>
             <td>PhD student at Nanjing University</td>
             <td>Audio-Video Processing &amp; Generation</td>
-        </tr>
-    </table>
-</div>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
 <!-- The Services Section -->
   <div class="w3-container w3-padding-32" id="service">
     <h2>Services</h2>
-     <p></p><li> Reviewers of CVPR, ECCV, ICCV, TOMM, AAAI, NIPS, ACL, ICML, ICLR<p></p>
-      <!--<p></p><li> Senior Program Committee Members of <a href="">IJCAI 2020</a> and <a href="https://www.ijcai19.org/program-committee.html">IJCAI 2019</a>.<p></p>-->
-      <!--<p></p></li><li> Program Committee Members of NeurIPS 2020, ICML 2020, ECCV 2020, CVPR 2020, ICLR 2020, AAAI 2020, ICCV 2019, CVPR 2019, ICLR 2019, AAAI 2019, IJCAI 2018, AAAI 2018, NeurIPS 2018, etc.<p></p>-->
-  </li></div>
+    <div class="service-row">
+      <span class="service-label">Reviewer</span>
+      <div class="venue-chips">
+        <span class="venue-chip">CVPR</span>
+        <span class="venue-chip">ECCV</span>
+        <span class="venue-chip">ICCV</span>
+        <span class="venue-chip">NeurIPS</span>
+        <span class="venue-chip">ICML</span>
+        <span class="venue-chip">ICLR</span>
+        <span class="venue-chip">AAAI</span>
+        <span class="venue-chip">ACL</span>
+        <span class="venue-chip">TOMM</span>
+      </div>
+    </div>
+  </div>
 
-  <!-- The Awards Section -->
-  <div class="w3-container  w3-light-grey w3-padding-32" id="award">
+<!-- The Awards Section -->
+  <div class="w3-container w3-padding-32 section-soft" id="award">
     <h2>Awards</h2>
-     <p>2022.10 &nbsp;&nbsp;<b>Suzhou Yucai Scholarship (苏州育才奖学金) </b></p>
-	  <p>2021.09 &nbsp;&nbsp;<b>National Scholarship (国家奖学金)</b> &nbsp;(highest national wide scholarship for students in China)</p>
-    <p>2019.09 &nbsp;&nbsp;<b>National Network Security Scholarship (国家网络安全奖学金) (<a href="http://cybersec.ustc.edu.cn/2019/0916/c15751a391425/page.htm" style="color: blue">link</a>)</b></p>
-<p>2018.09 &nbsp;&nbsp;<b>National Scholarship (国家奖学金)</b> &nbsp;(highest national wide scholarship for students in China)</p>
-<p>2019.09  &nbsp;&nbsp;<b>Outstanding Graduate Student of Anhui Province (安徽省优秀毕业生)</b></p> 
-<p>2017.09  &nbsp;&nbsp;<b>Scholarship of Institute of electronics, Chinese Academy of Sciences (中国科学院电子所奖学金)</b></p> 
-<p>2017.10  &nbsp;&nbsp;<b>中国科学技术大学机器人竞赛，第二名</b></p> 
-  </div>  
+    <ul class="timeline-list">
+      <li class="timeline-item">
+        <span class="timeline-date">2022.10</span>
+        <span class="timeline-body"><b>Suzhou Yucai Scholarship (苏州育才奖学金)</b></span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2021.09</span>
+        <span class="timeline-body"><b>National Scholarship (国家奖学金)</b> (highest nationwide scholarship for students in China)</span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2019.09</span>
+        <span class="timeline-body"><b>National Network Security Scholarship (国家网络安全奖学金)</b> (<a href="http://cybersec.ustc.edu.cn/2019/0916/c15751a391425/page.htm" target="_blank" rel="noopener noreferrer">link</a>)</span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2019.09</span>
+        <span class="timeline-body"><b>Outstanding Graduate Student of Anhui Province (安徽省优秀毕业生)</b></span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2018.09</span>
+        <span class="timeline-body"><b>National Scholarship (国家奖学金)</b> (highest nationwide scholarship for students in China)</span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2017.10</span>
+        <span class="timeline-body"><b>中国科学技术大学机器人竞赛，第二名</b></span>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2017.09</span>
+        <span class="timeline-body"><b>Scholarship of Institute of Electronics, Chinese Academy of Sciences (中国科学院电子所奖学金)</b></span>
+      </li>
+    </ul>
+  </div>
 
-  <!-- Optional footer and analytics can be added here. -->
+  <footer class="site-footer">
+    © Lin Liu · Last updated Dec. 2026
+  </footer>
 </div>
 <!-- End page content -->
 
@@ -1756,22 +2221,26 @@
       updateActiveNavigation();
     });
 
-    // Research-direction filter pills for Recent Papers (2025-2026)
+    // Research-direction tabs for Recent Papers (default: Image & Video Editing)
     const filterButtons = document.querySelectorAll("#pub-recent .pub-filter-btn");
-    const subgroups = document.querySelectorAll("#pub-recent .publication-subgroup");
+    const categoryPanels = document.querySelectorAll("#pub-recent .pub-category-panel");
+    function selectCategory(selected) {
+      filterButtons.forEach((b) => {
+        const isActive = b.getAttribute("data-category") === selected;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+      categoryPanels.forEach((panel) => {
+        const matches = panel.getAttribute("data-category") === selected;
+        panel.classList.toggle("is-hidden", !matches);
+      });
+    }
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const selected = btn.getAttribute("data-category");
-        filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
-        subgroups.forEach((group) => {
-          const matches = selected === "all" || group.getAttribute("data-category") === selected;
-          group.classList.toggle("is-hidden", !matches);
-          if (matches) {
-            group.open = true;
-          }
-        });
+        selectCategory(btn.getAttribute("data-category"));
       });
     });
+    selectCategory("editing");
 
     // Expand / Collapse all earlier year groups
     const toggleAllYearsBtn = document.getElementById("toggleAllYearsBtn");
