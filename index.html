@@ -60,6 +60,39 @@
     }
 
     /* Collapsible publication groups */
+    .publications-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 6px 0 14px;
+    }
+
+    .publications-toolbar-note {
+      font-size: 13px;
+      color: #666666;
+    }
+
+    .publications-toggle-btn {
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333333;
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .publications-toggle-btn:hover,
+    .publications-toggle-btn:focus-visible {
+      background: #111111;
+      border-color: #111111;
+      color: #ffffff;
+    }
+
     .publication-group {
       margin: 18px 0 10px;
     }
@@ -81,7 +114,8 @@
       transition: background-color 0.15s ease;
     }
 
-    .publication-group > summary::-webkit-details-marker {
+    .publication-group > summary::-webkit-details-marker,
+    .publication-subgroup > summary::-webkit-details-marker {
       display: none;
     }
 
@@ -90,7 +124,8 @@
       background: #dddddd;
     }
 
-    .publication-group > summary:focus-visible {
+    .publication-group > summary:focus-visible,
+    .publication-subgroup > summary:focus-visible {
       outline: 2px solid #111111;
       outline-offset: 2px;
     }
@@ -107,8 +142,166 @@
       content: "−";
     }
 
+    .pub-summary-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pub-count-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555555;
+      background: #e4e4e4;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+
     .publication-content {
       overflow: hidden;
+    }
+
+    /* Research-direction filter pills for Recent Papers (2025-2026) */
+    .pub-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 4px 6px;
+    }
+
+    .pub-filter-btn {
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #444444;
+      background: #f5f5f5;
+      border: 1px solid #dcdcdc;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pub-filter-btn:hover {
+      background: #e6e6e6;
+      color: #111111;
+    }
+
+    .pub-filter-btn.active {
+      background: #111111;
+      border-color: #111111;
+      color: #ffffff;
+    }
+
+    /* Nested research-direction subgroups inside Recent Papers */
+    .publication-subgroup {
+      margin: 14px 0 8px;
+    }
+
+    .publication-subgroup.is-hidden {
+      display: none;
+    }
+
+    .publication-subgroup > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 14px;
+      color: #222222;
+      background: #fafafa;
+      border-left: 3px solid #666666;
+      border-bottom: 1px solid #eaeaea;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      list-style: none;
+      user-select: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .publication-subgroup > summary:hover {
+      background: #f0f0f0;
+    }
+
+    .publication-subgroup > summary::after {
+      content: "▸";
+      flex: 0 0 auto;
+      font-size: 14px;
+      color: #666666;
+      line-height: 1;
+    }
+
+    .publication-subgroup[open] > summary::after {
+      content: "▾";
+    }
+
+    /* Publication table layout */
+    .pub-table {
+      width: 100%;
+      border: 0;
+      border-spacing: 0;
+      border-collapse: separate;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .pub-table tr {
+      background-color: #ffffff;
+    }
+
+    .pub-img-cell {
+      padding: 16px 20px 16px 10px;
+      width: 280px;
+      vertical-align: middle;
+    }
+
+    .pub-img-cell img {
+      width: 250px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #eeeeee;
+      border-radius: 4px;
+    }
+
+    .pub-info-cell {
+      padding: 14px 10px;
+      vertical-align: middle;
+    }
+
+    .pub-info-cell p {
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    papertitle {
+      font-weight: 700;
+    }
+
+    @media (max-width: 680px) {
+      .pub-table,
+      .pub-table tbody,
+      .pub-table tr,
+      .pub-table td {
+        display: block;
+        width: 100% !important;
+      }
+
+      .pub-img-cell {
+        padding: 14px 8px 6px;
+      }
+
+      .pub-img-cell img {
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .pub-info-cell {
+        padding: 4px 8px 16px;
+      }
     }
 
     @media (max-width: 992px) {
@@ -249,583 +442,950 @@
     <h2>Publications</h2>
       <p class="w3-left-align" style="line-height:200%">
         My research interests include: 1) AIGC (image/video editing) and world model, 2) low-level vision and computational photography, 3) image/video or data compression, 4) Post-training of NLP.
-        
       </p>
 
-    <details class="publication-group" open>
-      <summary>Arxiv and Recent Papers</summary>
+      <div class="publications-toolbar">
+        <span class="publications-toolbar-note">Recent papers (2025–2027) are grouped by research direction; earlier papers are listed in reverse chronological order.</span>
+        <button type="button" id="toggleAllYearsBtn" class="publications-toggle-btn">Expand All Years</button>
+      </div>
+
+    <!-- ===================================================================== -->
+    <!-- Arxiv and Recent Papers (2025-2027), grouped by research area         -->
+    <!-- ===================================================================== -->
+    <details class="publication-group" id="pub-recent" open>
+      <summary>
+        <span class="pub-summary-title">
+          Arxiv and Recent Papers (2025–2027)
+          <span class="pub-count-badge">21</span>
+        </span>
+      </summary>
       <div class="publication-content">
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-        <tbody>
 
-			<!-- Fine Edit  -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/fineedit.jpg" width="250">
-                </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://arxiv.org/abs/2604.10954v1">
-                            <papertitle>FineEdit: Fine-Grained Image Edit with Bounding Box Guidance</papertitle>
-                        </a>
-                        <br>
-                        Haohang Xu, <b> Lin Liu *</b>, Zhibo Zhang, Rong Cong, Xiaopeng Zhang ✉, Qi Tian ✉
-                        <br>
-                        <em>ECCV</em>, 2026
-                        <br>
-						[* project leader]
-                        [<a target="_blank" href="https://arxiv.org/abs/2604.10954v1">paper (arxiv)</a>]
-                        [<a target="_blank" href="https://laulampaul.github.io/FineEdit/">project</a>]
-						[<a target="_blank" href="https://huggingface.co/datasets/zzb11/FineEdit">dataset</a>]
-		               
-                    </p>
-                </td>
-            </tr>
+        <div class="pub-filter-bar" role="tablist" aria-label="Filter recent papers by research direction">
+          <button type="button" class="pub-filter-btn active" data-category="all">All (21)</button>
+          <button type="button" class="pub-filter-btn" data-category="editing">Image &amp; Video Editing (7)</button>
+          <button type="button" class="pub-filter-btn" data-category="avatar">Avatar &amp; Portrait Video (3)</button>
+          <button type="button" class="pub-filter-btn" data-category="generation">Unified &amp; Image Generation (3)</button>
+          <button type="button" class="pub-filter-btn" data-category="llm">LLM Post-Training &amp; Agents (3)</button>
+          <button type="button" class="pub-filter-btn" data-category="perception">Visual Perception &amp; Video Understanding (3)</button>
+          <button type="button" class="pub-filter-btn" data-category="compression">Compression &amp; Wireless AI (2)</button>
+        </div>
 
-			<!-- ORVE  -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/orve.jpg" width="250">
-                </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://arxiv.org/abs/2605.23192">
-                            <papertitle>Occlusion-Aware Physics-Semantic Keyframe Selection for Robust Video Editing</papertitle>
-                        </a>
-                        <br>
-						<b> Lin Liu </b> *, Zhihan Xiao *, Haohang Xu, Rong Cong, Zhibo Zhang, Xiaopeng Zhang, Qi Tian
-                        <br>
-                        <em>Arxiv</em>, 2026
-                        <br>
-						[<a target="_blank">* Co-first author</a>]
-                        [<a target="_blank" href="https://arxiv.org/abs/2605.23192">paper</a>]
-                        [<a target="_blank" href="https://xxx">project (come soon)</a>]
-		               
-                    </p>
-                </td>
-            </tr>
+        <!-- Subcategory 1: Image & Video Editing -->
+        <details class="publication-subgroup" data-category="editing" open>
+          <summary>
+            <span class="pub-summary-title">
+              Image &amp; Video Editing
+              <span class="pub-count-badge">7</span>
+            </span>
+          </summary>
+          <table class="pub-table">
+            <tbody>
 
-			<!-- generaser  -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/generaser.jpg" width="250">
+              <!-- FineEdit -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/fineedit.jpg" alt="FineEdit">
                 </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://arxiv.org/abs/2605.30045">
-                            <papertitle>GenEraser: Generalizable Video Object Removal via Balanced Text-Mask Guidance and Decoupled Locator-Preserver</papertitle>
-                        </a>
-                        <br>
-						Yuqing Chen, <b> Lin Liu </b>, Haisu Wu, Xiaopeng Zhang, Yaowei Wang, Yujiu Yang, Qi Tian
-                        <br>
-                        <em>Arxiv</em>, 2026
-                        <br>
-                        [<a target="_blank" href="https://arxiv.org/abs/2605.30045">paper</a>]
-                        [<a target="_blank" href="https://cyqii.github.io/GenEraser.github.io/">project</a>]
-						[<a target="_blank" href="https://github.com/cyqii/GenEraser">code</a>]
-		               
-                    </p>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2604.10954v1">
+                      <papertitle>FineEdit: Fine-Grained Image Edit with Bounding Box Guidance</papertitle>
+                    </a>
+                    <br>
+                    Haohang Xu, <b>Lin Liu *</b>, Zhibo Zhang, Rong Cong, Xiaopeng Zhang ✉, Qi Tian ✉
+                    <br>
+                    <em>ECCV</em>, 2026
+                    <br>
+                    [* project leader]
+                    [<a target="_blank" href="https://arxiv.org/abs/2604.10954v1">paper (arxiv)</a>]
+                    [<a target="_blank" href="https://laulampaul.github.io/FineEdit/">project</a>]
+                    [<a target="_blank" href="https://huggingface.co/datasets/zzb11/FineEdit">dataset</a>]
+                  </p>
                 </td>
-            </tr>
-			
+              </tr>
 
-			<!-- RVEDiT  -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/RVEDiT.jpg" width="250">
+              <!-- ORVE -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/orve.jpg" alt="ORVE">
                 </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://arxiv.org/pdf/2605.24674">
-                            <papertitle>Reasoning to Align: Implicit Reasoning in Diffusion Transformers for Video Editing</papertitle>
-                        </a>
-                        <br>
-						Yan Li, <b> Lin Liu </b>, Xiaopeng Zhang, Qi Tian
-                        <br>
-                        <em>Arxiv</em>, 2026
-                        <br>
-                        [<a target="_blank" href="https://arxiv.org/pdf/2605.24674">paper</a>]
-                        [<a target="_blank" href="https://xxx">project (come soon)</a>]
-		               
-                    </p>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2605.23192">
+                      <papertitle>Occlusion-Aware Physics-Semantic Keyframe Selection for Robust Video Editing</papertitle>
+                    </a>
+                    <br>
+                    <b>Lin Liu</b> *, Zhihan Xiao *, Haohang Xu, Rong Cong, Zhibo Zhang, Xiaopeng Zhang, Qi Tian
+                    <br>
+                    <em>Arxiv</em>, 2026
+                    <br>
+                    [<span>* Co-first author</span>]
+                    [<a target="_blank" href="https://arxiv.org/abs/2605.23192">paper</a>]
+                    [<span>project (coming soon)</span>]
+                  </p>
                 </td>
-            </tr>
-			
-			<!-- live  avatar  -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/liveavatar.png" width="250">
-                </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://arxiv.org/abs/2512.04677">
-                            <papertitle>Live Avatar: Streaming Real-time Audio-Driven Avatar Generation with Infinite Length</papertitle>
-                        </a>
-                        <br>
-                        Yubo Huang, Hailong Guo, Fangtai Wu, Shifeng Zhang, Shijie Huang, Qijun Gan, <b> Lin Liu </b>, Sirui Zhao, Enhong Chen, Jiaming Liu, Steven Hoi
-                        <br>
-                        <em>ECCV</em>, 2026
-                        <br>
-                        [<a target="_blank" href="https://arxiv.org/abs/2512.04677">paper (Arxiv)</a>]
-                        [<a target="_blank" href="https://liveavatar.github.io/">project</a>]
-		                [<a target="_blank" href="https://github.com/Alibaba-Quark/LiveAvatar">code</a>]
-                    </p>
-                </td>
-            </tr>
+              </tr>
 
-			<!-- cogniedit  -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/cogniedit.png" width="250">
+              <!-- GenEraser -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/generaser.jpg" alt="GenEraser">
                 </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://arxiv.org/abs/2512.13276">
-                            <papertitle>CogniEdit: Dense Gradient Flow Optimization for Fine-Grained Image Editing</papertitle>
-                        </a>
-                        <br>
-                        Yan Li, <b>Lin Liu</b> , Xiaopeng Zhang, Wei Xue, Wenhan Luo, Yike Guo, Qi Tian
-                        <br>
-                        <em>CVPR</em>, 2026
-                        <br>
-                        [<a target="_blank" href="https://arxiv.org/abs/2512.13276">paper</a>]
-						[<a target="_blank" href="https://github.com/yl4467/CogniEdit">code</a>]
-						
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2605.30045">
+                      <papertitle>GenEraser: Generalizable Video Object Removal via Balanced Text-Mask Guidance and Decoupled Locator-Preserver</papertitle>
+                    </a>
+                    <br>
+                    Yuqing Chen, <b>Lin Liu</b>, Haisu Wu, Xiaopeng Zhang, Yaowei Wang, Yujiu Yang, Qi Tian
+                    <br>
+                    <em>Arxiv</em>, 2026
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/abs/2605.30045">paper</a>]
+                    [<a target="_blank" href="https://cyqii.github.io/GenEraser.github.io/">project</a>]
+                    [<a target="_blank" href="https://github.com/cyqii/GenEraser">code</a>]
+                  </p>
+                </td>
+              </tr>
 
-                    </p>
+              <!-- RVEDiT -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/RVEDiT.jpg" alt="RVEDiT">
                 </td>
-            </tr>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/pdf/2605.24674">
+                      <papertitle>Reasoning to Align: Implicit Reasoning in Diffusion Transformers for Video Editing</papertitle>
+                    </a>
+                    <br>
+                    Yan Li, <b>Lin Liu</b>, Xiaopeng Zhang, Qi Tian
+                    <br>
+                    <em>Arxiv</em>, 2026
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/pdf/2605.24674">paper</a>]
+                    [<span>project (coming soon)</span>]
+                  </p>
+                </td>
+              </tr>
 
-			<!-- capybara  -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/capybara.png" width="250">
+              <!-- CogniEdit -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/cogniedit.png" alt="CogniEdit">
                 </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://github.com/xgen-universe/Capybara/blob/main/assets/docs/tech_report.pdf">
-                            <papertitle>CAPYBARA: A Unified Visual Creation Model</papertitle>
-                        </a>
-                        <br>
-                        Zhefan Rao, Haoxuan Che, Ziwen Hu, Bin Zou, ... , Anping Li, <b>Lin Liu</b>, Dandan Tu, Rui Liu
-                        <br>
-                        <em>Github</em>, 2026
-                        <br>
-                        [<a target="_blank" href="https://github.com/xgen-universe/Capybara/blob/main/assets/docs/tech_report.pdf">paper</a>]
-                        [<a target="_blank" href="https://lllydialee.github.io/Capybara-Project-Page">project</a>]
-		                [<a target="_blank" href="https://github.com/xgen-universe/Capybara">code</a>]
-                    </p>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2512.13276">
+                      <papertitle>CogniEdit: Dense Gradient Flow Optimization for Fine-Grained Image Editing</papertitle>
+                    </a>
+                    <br>
+                    Yan Li, <b>Lin Liu</b>, Xiaopeng Zhang, Wei Xue, Wenhan Luo, Yike Guo, Qi Tian
+                    <br>
+                    <em>CVPR</em>, 2026
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/abs/2512.13276">paper</a>]
+                    [<a target="_blank" href="https://github.com/yl4467/CogniEdit">code</a>]
+                  </p>
                 </td>
-            </tr>
-			
-			<!-- o disco edit  -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/lovora.png" width="250">
-                </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://arxiv.org/abs/2512.02933">
-                            <papertitle>LoVoRA: Text-guided and Mask-free Video Object Removal and Addition with Learnable Object-aware Localization</papertitle>
-                        </a>
-                        <br>
-                        Zhihan Xiao, <b>Lin Liu</b> ✉, Yixin Gao, Xiaopeng Zhang, Haoxuan Che, Songping Mai✉, Qi Tian
-                        <br>
-                        <em>Arxiv</em>, 2025
-                        <br>
-                        [<a target="_blank" href="https://arxiv.org/abs/2512.02933">paper</a>]
-                        [<a target="_blank" href="https://cz-5f.github.io/LoVoRA.github.io//">project</a>]
-						[<a target="_blank" href="https://github.com/cz-5f/LoVoRA.github.io">code</a>]
-                    </p>
-                </td>
-            </tr>
+              </tr>
 
-
-
-			
-			<!-- ParaUni  -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/parauni.png" width="250">
+              <!-- O-DisCo-Edit -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/odisco.png" alt="O-DisCo-Edit">
                 </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://www.arxiv.org/abs/2512.05422">
-                            <papertitle>ParaUni: Enhance Generation in Unified Multimodal Model with Reinforcement-driven Hierarchical Parallel Information Interaction</papertitle>
-                        </a>
-                        <br>
-                        Jiangtong Tan, <b>Lin Liu (Project leader)</b>, Jie Huanng, Xiaopeng Zhang, Qi Tian, Feng Zhao
-                        <br>
-                        <em>CVPR</em>, 2026
-                        <br>
-                        [<a target="_blank" href="https://www.arxiv.org/abs/2512.05422">paper</a>]
-    
-		                [<a target="_blank" href="https://github.com/JosephTiTan/ParaUni">code</a>]
-                    </p>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2509.01596">
+                      <papertitle>O-DisCo-Edit: Object Distortion Control for Unified Realistic Video Editing</papertitle>
+                    </a>
+                    <br>
+                    Yuqing Chen, Junjie Wang✉, <b>Lin Liu</b>✉, Ruihang Chu, Xiaopeng Zhang, Qi Tian, Yujiu Yang
+                    <br>
+                    <em>AAAI</em>, 2026
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/abs/2509.01596">paper</a>]
+                    [<a target="_blank" href="https://cyqii.github.io/O-DisCo-Edit.github.io/">project</a>]
+                  </p>
                 </td>
-            </tr>
+              </tr>
 
+              <!-- LoVoRA -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/lovora.png" alt="LoVoRA">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2512.02933">
+                      <papertitle>LoVoRA: Text-guided and Mask-free Video Object Removal and Addition with Learnable Object-aware Localization</papertitle>
+                    </a>
+                    <br>
+                    Zhihan Xiao, <b>Lin Liu</b> ✉, Yixin Gao, Xiaopeng Zhang, Haoxuan Che, Songping Mai✉, Qi Tian
+                    <br>
+                    <em>Arxiv</em>, 2025
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/abs/2512.02933">paper</a>]
+                    [<a target="_blank" href="https://cz-5f.github.io/LoVoRA.github.io/">project</a>]
+                    [<a target="_blank" href="https://github.com/cz-5f/LoVoRA.github.io">code</a>]
+                  </p>
+                </td>
+              </tr>
 
-			
-			
-			
-            <!-- o disco edit  -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/odisco.png" width="250">
-                </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://arxiv.org/abs/2509.01596">
-                            <papertitle>O-DisCo-Edit: Object Distortion Control for Unified Realistic Video Editing</papertitle>
-                        </a>
-                        <br>
-                        Yuqing Chen, Junjie Wang✉, <b>Lin Liu</b>✉, Ruihang Chu, Xiaopeng Zhang, Qi Tian, Yujiu Yang
-                        <br>
-                        <em>AAAI</em>, 2026
-                        <br>
-                        [<a target="_blank" href="https://arxiv.org/abs/2509.01596">paper</a>]
-                        [<a target="_blank" href="https://cyqii.github.io/O-DisCo-Edit.github.io/">project</a>]
-                    </p>
-                </td>
-            </tr>
+            </tbody>
+          </table>
+        </details>
 
-			<tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/mepg.png" width="250">
-                </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://arxiv.org/abs/2509.04126">
-                            <papertitle>MEPG: Multi-Expert Planning and Generation for Compositionally-Rich Image Generation</papertitle>
-                        </a>
-                        <br>
-                        Yuan Zhao, Lin Liu✉
-                        <br>
-                        <em>arXiv preprint</em>, 2025
-                        <br>
-                        [<a target="_blank" href="https://arxiv.org/abs/2509.04126">paper</a>]
-      
-                    </p>
-                </td>
-            </tr>
+        <!-- Subcategory 2: Avatar & Portrait Video Generation -->
+        <details class="publication-subgroup" data-category="avatar" open>
+          <summary>
+            <span class="pub-summary-title">
+              Avatar &amp; Portrait Video Generation
+              <span class="pub-count-badge">3</span>
+            </span>
+          </summary>
+          <table class="pub-table">
+            <tbody>
 
-			
-            <!-- bind your  -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/bindyour.png" width="250">
+              <!-- Live Avatar -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/liveavatar.png" alt="Live Avatar">
                 </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://arxiv.org/abs/2506.19833">
-                            <papertitle>Bind-Your-Avatar: Multi-Talking-Character Video Generation with Dynamic 3D-mask-based Embedding Router</papertitle>
-                        </a>
-                        <br>
-                        Yubo Huang, Weiqiang Wang, Sirui Zhao✉, Tong Xu, <b>Lin Liu</b>✉, Enhong Chen✉
-                        <br>
-                        <em>CVPR findings</em>, 2026
-                        <br>
-                        [<a target="_blank" href="https://arxiv.org/abs/2506.19833">paper</a>]
-                        [<a target="_blank" href="https://yubo-shankui.github.io/bind-your-avatar/">project</a>]
-						 [<a target="_blank" href="https://github.com/Yubo-Shankui/Bind-Your-Avatar-Implementation">code</a>]
-                    </p>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2512.04677">
+                      <papertitle>Live Avatar: Streaming Real-time Audio-Driven Avatar Generation with Infinite Length</papertitle>
+                    </a>
+                    <br>
+                    Yubo Huang, Hailong Guo, Fangtai Wu, Shifeng Zhang, Shijie Huang, Qijun Gan, <b>Lin Liu</b>, Sirui Zhao, Enhong Chen, Jiaming Liu, Steven Hoi
+                    <br>
+                    <em>ECCV</em>, 2026
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/abs/2512.04677">paper (Arxiv)</a>]
+                    [<a target="_blank" href="https://liveavatar.github.io/">project</a>]
+                    [<a target="_blank" href="https://github.com/Alibaba-Quark/LiveAvatar">code</a>]
+                  </p>
                 </td>
-            </tr>
+              </tr>
 
+              <!-- Bind-Your-Avatar -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/bindyour.png" alt="Bind-Your-Avatar">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2506.19833">
+                      <papertitle>Bind-Your-Avatar: Multi-Talking-Character Video Generation with Dynamic 3D-mask-based Embedding Router</papertitle>
+                    </a>
+                    <br>
+                    Yubo Huang, Weiqiang Wang, Sirui Zhao✉, Tong Xu, <b>Lin Liu</b>✉, Enhong Chen✉
+                    <br>
+                    <em>CVPR findings</em>, 2026
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/abs/2506.19833">paper</a>]
+                    [<a target="_blank" href="https://yubo-shankui.github.io/bind-your-avatar/">project</a>]
+                    [<a target="_blank" href="https://github.com/Yubo-Shankui/Bind-Your-Avatar-Implementation">code</a>]
+                  </p>
+                </td>
+              </tr>
 
-            
+              <!-- RASA -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/rasa.png" alt="RASA">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2503.11571">
+                      <papertitle>RASA: Replace Anyone, Say Anything – A Training-Free Framework for Audio-Driven and Universal Portrait Video Editing</papertitle>
+                    </a>
+                    <br>
+                    Tianrui Pan*, <b>Lin Liu</b>✉, Jie Liu✉, Xiaopeng Zhang, Jie Tang, Gangshan Wu, Qi Tian
+                    <br>
+                    <em>Neurocomputing</em>, 2026
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/abs/2503.11571">paper</a>]
+                    [<a target="_blank" href="https://alice01010101.github.io/RASA/">project</a>]
+                  </p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </details>
+
+        <!-- Subcategory 3: Unified Multimodal & Image Generation -->
+        <details class="publication-subgroup" data-category="generation" open>
+          <summary>
+            <span class="pub-summary-title">
+              Unified Multimodal &amp; Image Generation
+              <span class="pub-count-badge">3</span>
+            </span>
+          </summary>
+          <table class="pub-table">
+            <tbody>
+
+              <!-- ParaUni -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/parauni.png" alt="ParaUni">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://www.arxiv.org/abs/2512.05422">
+                      <papertitle>ParaUni: Enhance Generation in Unified Multimodal Model with Reinforcement-driven Hierarchical Parallel Information Interaction</papertitle>
+                    </a>
+                    <br>
+                    Jiangtong Tan, <b>Lin Liu (Project leader)</b>, Jie Huang, Xiaopeng Zhang, Qi Tian, Feng Zhao
+                    <br>
+                    <em>CVPR</em>, 2026
+                    <br>
+                    [<a target="_blank" href="https://www.arxiv.org/abs/2512.05422">paper</a>]
+                    [<a target="_blank" href="https://github.com/JosephTiTan/ParaUni">code</a>]
+                  </p>
+                </td>
+              </tr>
+
+              <!-- CAPYBARA -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/capybara.png" alt="CAPYBARA">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://github.com/xgen-universe/Capybara/blob/main/assets/docs/tech_report.pdf">
+                      <papertitle>CAPYBARA: A Unified Visual Creation Model</papertitle>
+                    </a>
+                    <br>
+                    Zhefan Rao, Haoxuan Che, Ziwen Hu, Bin Zou, ..., Anping Li, <b>Lin Liu</b>, Dandan Tu, Rui Liu
+                    <br>
+                    <em>Github</em>, 2026
+                    <br>
+                    [<a target="_blank" href="https://github.com/xgen-universe/Capybara/blob/main/assets/docs/tech_report.pdf">paper</a>]
+                    [<a target="_blank" href="https://lllydialee.github.io/Capybara-Project-Page">project</a>]
+                    [<a target="_blank" href="https://github.com/xgen-universe/Capybara">code</a>]
+                  </p>
+                </td>
+              </tr>
+
+              <!-- MEPG -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/mepg.png" alt="MEPG">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2509.04126">
+                      <papertitle>MEPG: Multi-Expert Planning and Generation for Compositionally-Rich Image Generation</papertitle>
+                    </a>
+                    <br>
+                    Yuan Zhao, <b>Lin Liu</b>✉
+                    <br>
+                    <em>arXiv preprint</em>, 2025
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/abs/2509.04126">paper</a>]
+                  </p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </details>
+
+        <!-- Subcategory 4: LLM Post-Training & Agents -->
+        <details class="publication-subgroup" data-category="llm" open>
+          <summary>
+            <span class="pub-summary-title">
+              LLM Post-Training &amp; Agents
+              <span class="pub-count-badge">3</span>
+            </span>
+          </summary>
+          <table class="pub-table">
+            <tbody>
+
+              <!-- Learning to Generate Secure Code via Token-Level Rewards -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./homepage_img/srcode.png" alt="SRCode">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2602.23407">
+                      <papertitle>Learning to Generate Secure Code via Token-Level Rewards</papertitle>
+                    </a>
+                    <br>
+                    Jiazheng Quan, Xiaodong Li, Bin Wang, Guo An, Like Liu, Degen Huang, <b>Lin Liu</b>, Chengbin Hou
+                    <br>
+                    <em>ICLR</em>, 2027
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/abs/2602.23407">paper (arxiv)</a>]
+                  </p>
+                </td>
+              </tr>
+
+              <!-- Tree-like Self-Play for Secure Code LLMs -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./homepage_img/tsp_secure_code.png" alt="Tree-like Self-Play for Secure Code LLMs">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2606.03489">
+                      <papertitle>Learn from Your Mistakes: Tree-like Self-Play for Secure Code LLMs</papertitle>
+                    </a>
+                    <br>
+                    Wenqi Chen, Ziyan Zhang, Bin Wang, <b>Lin Liu</b>, Hengheng Zhang, Zhengsu Chen
+                    <br>
+                    <em>ICML</em>, 2026
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/abs/2606.03489">paper (arxiv)</a>]
+                  </p>
+                </td>
+              </tr>
+
+              <!-- TheraMind -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./homepage_img/theramind.png" alt="TheraMind">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2510.25758">
+                      <papertitle>TheraMind: A Strategic and Adaptive Agent for Longitudinal Psychological Counseling</papertitle>
+                    </a>
+                    <br>
+                    He Hu, Chiyuan Ma, Qianning Wang, <b>Lin Liu</b>, Yucheng Zhou, Laizhong Cui, Fei Ma, Qi Tian
+                    <br>
+                    <em>The Web Conference (WWW)</em>, 2026
+                    <br>
+                    [<a target="_blank" href="https://dl.acm.org/doi/abs/10.1145/3774904.3793049">paper (ACM)</a>]
+                    [<a target="_blank" href="https://arxiv.org/abs/2510.25758">arxiv</a>]
+                  </p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </details>
+
+        <!-- Subcategory 5: Visual Perception & Video Understanding -->
+        <details class="publication-subgroup" data-category="perception" open>
+          <summary>
+            <span class="pub-summary-title">
+              Visual Perception &amp; Video Understanding
+              <span class="pub-count-badge">3</span>
+            </span>
+          </summary>
+          <table class="pub-table">
+            <tbody>
+
+              <!-- FineViT -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./homepage_img/finevit.png" alt="FineViT">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2603.17326">
+                      <papertitle>FineViT: Progressively Unlocking Fine-Grained Perception with Dense Recaptions</papertitle>
+                    </a>
+                    <br>
+                    Peisen Zhao, Xiaopeng Zhang, Mingxing Xu, Ruoyu Sun, Zewei Du, Dunzheng Wang, Guanghao Zheng, Haohang Xu, Zhibo Zhang, Yuhang Zhang, Yi Ai, <b>Lin Liu</b>, Qi Tian
+                    <br>
+                    <em>arXiv preprint</em>, 2026
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/abs/2603.17326">paper</a>]
+                  </p>
+                </td>
+              </tr>
+
+              <!-- SLFG Long Video QA -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./homepage_img/slfg_lvqa.png" alt="SLFG">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2508.03009">
+                      <papertitle>Enhancing Long Video Question Answering with Scene-Localized Frame Grouping</papertitle>
+                    </a>
+                    <br>
+                    Xuyi Yang, Wenhao Zhang, Hongbo Jin, <b>Lin Liu</b>, Hongbo Xu, Yongwei Nie, Fei Yu, Fei Ma
+                    <br>
+                    <em>arXiv preprint</em>, 2025
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/abs/2508.03009">paper</a>]
+                  </p>
+                </td>
+              </tr>
+
+              <!-- Controllable Relation Disentanglement -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/yuanzhou.png" alt="Controllable Relation Disentanglement">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/pdf/2403.11070">
+                      <papertitle>Controllable Relation Disentanglement for Few-Shot Class-Incremental Learning</papertitle>
+                    </a>
+                    <br>
+                    Yuan Zhou, Richang Hong, Yanrong Guo, <b>Lin Liu</b>, Shijie Hao, Hanwang Zhang
+                    <br>
+                    <em>IEEE Transactions on Circuits and Systems for Video Technology</em>, 2025
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/pdf/2403.11070">paper</a>]
+                  </p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </details>
+
+        <!-- Subcategory 6: Video Compression & Wireless AI -->
+        <details class="publication-subgroup" data-category="compression" open>
+          <summary>
+            <span class="pub-summary-title">
+              Video Compression &amp; Wireless AI
+              <span class="pub-count-badge">2</span>
+            </span>
+          </summary>
+          <table class="pub-table">
+            <tbody>
+
+              <!-- ZeroGVC -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./homepage_img/zerogvc.png" alt="ZeroGVC">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://arxiv.org/abs/2606.22371">
+                      <papertitle>ZeroGVC: Zero-Shot Generative Video Compression with Autoregressive Diffusion Priors</papertitle>
+                    </a>
+                    <br>
+                    Yixin Gao, Xiaohan Pan, <b>Lin Liu</b>, Xin Li, Zhibo Chen, Qi Tian
+                    <br>
+                    <em>arXiv preprint</em>, 2026
+                    <br>
+                    [<a target="_blank" href="https://arxiv.org/abs/2606.22371">paper</a>]
+                  </p>
+                </td>
+              </tr>
+
+              <!-- Massive MIMO -->
+              <tr>
+                <td class="pub-img-cell">
+                  <img src="./Lin Liu&#39;s Homepage_files/scireport.png" alt="Joint Channel Estimation and Feedback">
+                </td>
+                <td class="pub-info-cell">
+                  <p>
+                    <a target="_blank" href="https://www.researchsquare.com/article/rs-6717894/v1">
+                      <papertitle>Joint Channel Estimation and Feedback with Masked Token Transformers in Massive MIMO Systems</papertitle>
+                    </a>
+                    <br>
+                    Mei Yin, Mingming Zhao, <b>Lin Liu✉</b>, Lifu Liu
+                    <br>
+                    <em>Scientific Reports</em>, 2025
+                    <br>
+                    [<a target="_blank" href="https://www.researchsquare.com/article/rs-6717894/v1">paper</a>]
+                  </p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </details>
+
+      </div>
+    </details>
+
+    <!-- ===================================================================== -->
+    <!-- Earlier Publications by Year (Reverse Chronological: 2024 -> 2020)    -->
+    <!-- ===================================================================== -->
+
+    <!-- 2024 -->
+    <details class="publication-group pub-year-group">
+      <summary>
+        <span class="pub-summary-title">
+          2024
+          <span class="pub-count-badge">2</span>
+        </span>
+      </summary>
+      <div class="publication-content">
+        <table class="pub-table">
+          <tbody>
 
             <!-- Text-Animator -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/text_animator.png" width="250">
-                </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://export.arxiv.org/abs/2406.17777">
-                            <papertitle>Text-Animator: Controllable Visual Text Video Generation</papertitle>
-                        </a>
-                        <br>
-                        <b>Lin Liu</b>, Quande Liu, Shengju Qian, Yuan Zhou, Wengang Zhou, Houqiang Li, Lingxi Xie, Qi Tian
-                        <br>
-                        <em>arXiv preprint</em>, 2024
-                        <br>
-                        [<a target="_blank" href="https://export.arxiv.org/abs/2406.17777">paper</a>]
-                        [<a target="_blank" href="https://laulampaul.github.io/text-animator.html">project</a>]
-                        <br>
-                        <i>Innovative framework for generating videos with dynamic visual text using text embedding injection and motion control modules</i>
-                    </p>
-                </td>
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./Lin Liu&#39;s Homepage_files/text_animator.png" alt="Text-Animator">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://export.arxiv.org/abs/2406.17777">
+                    <papertitle>Text-Animator: Controllable Visual Text Video Generation</papertitle>
+                  </a>
+                  <br>
+                  <b>Lin Liu</b>, Quande Liu, Shengju Qian, Yuan Zhou, Wengang Zhou, Houqiang Li, Lingxi Xie, Qi Tian
+                  <br>
+                  <em>arXiv preprint</em>, 2024
+                  <br>
+                  [<a target="_blank" href="https://export.arxiv.org/abs/2406.17777">paper</a>]
+                  [<a target="_blank" href="https://laulampaul.github.io/text-animator.html">project</a>]
+                  <br>
+                  <i>Innovative framework for generating videos with dynamic visual text using text embedding injection and motion control modules</i>
+                </p>
+              </td>
+            </tr>
+
+            <!-- Video Demoireing TMM -->
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./Lin Liu&#39;s Homepage_files/videodemoiretmm.png" alt="Video Demoireing">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://ieeexplore.ieee.org/abstract/document/10445438/">
+                    <papertitle>Video Demoireing with Deep Temporal Color Embedding and Video-Image Invertible Consistency</papertitle>
+                  </a>
+                  <br>
+                  <b>Lin Liu</b>, Junfeng An, Shanxin Yuan, Wengang Zhou, Houqiang Li, Yanfeng Wang, Qi Tian
+                  <br>
+                  <em>IEEE Transactions on Multimedia</em>, 2024
+                  <br>
+                  [<a target="_blank" href="https://ieeexplore.ieee.org/abstract/document/10445438/">paper</a>]
+                </p>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <!-- 2023 -->
+    <details class="publication-group pub-year-group">
+      <summary>
+        <span class="pub-summary-title">
+          2023
+          <span class="pub-count-badge">3</span>
+        </span>
+      </summary>
+      <div class="publication-content">
+        <table class="pub-table">
+          <tbody>
+
+            <!-- Low-Light Video Enhancement -->
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./Lin Liu&#39;s Homepage_files/llve.png" alt="Low-Light Video Enhancement">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://arxiv.org/abs/2208.11014">
+                    <papertitle>Low-Light Video Enhancement with Synthetic Event Guidance</papertitle>
+                  </a>
+                  <br>
+                  <b>Lin Liu</b>, Junfeng An, Jianzhuang Liu, Shanxin Yuan, Xiangyu Chen, Wengang Zhou, Houqiang Li, Yanfeng Wang, Qi Tian
+                  <br>
+                  <em>AAAI Conference on Artificial Intelligence (AAAI)</em>, 2023
+                  <br>
+                  [<a target="_blank" href="https://arxiv.org/abs/2208.11014">paper</a>]
+                  [<a target="_blank" href="https://gitee.com/mindspore/models/tree/master/research/cv/LLVE-SEG">code</a>]
+                </p>
+              </td>
+            </tr>
+
+            <!-- TransTPS -->
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./homepage_img/transtps.png" alt="TransTPS">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://ieeexplore.ieee.org/document/10274673">
+                    <papertitle>Multi-Granularity Matching Transformer for Text-Based Person Search</papertitle>
+                  </a>
+                  <br>
+                  Liping Bao, Longhui Wei, Wengang Zhou, <b>Lin Liu</b>, Lingxi Xie, Houqiang Li, Qi Tian
+                  <br>
+                  <em>IEEE Transactions on Multimedia (TMM)</em>, 2023
+                  <br>
+                  [<a target="_blank" href="https://ieeexplore.ieee.org/document/10274673">paper</a>]
+                  [<a target="_blank" href="https://github.com/baolp/TransTPS">code</a>]
+                </p>
+              </td>
             </tr>
 
             <!-- Mask Sampling -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/mask_sampling.png" width="250">
-                </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://arxiv.org/abs/2306.05704">
-                            <papertitle>Exploring Effective Mask Sampling Modeling for Neural Image Compression</papertitle>
-                        </a>
-                        <br>
-                        <b>Lin Liu</b>, Mingming Zhao, Shanxin Yuan, Wei Lyu, Wengang Zhou, Houqiang Li, Yanfeng Wang, Qi Tian
-                        <br>
-                        <em>arXiv preprint</em>, 2023
-                        <br>
-                        [<a target="_blank" href="https://arxiv.org/abs/2306.05704">paper</a>]
-                        [<span>code (coming soon)</span>]
-                    </p>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-
-      </div>
-    </details>
-
-    <details class="publication-group">
-      <summary>Conference Papers</summary>
-      <div class="publication-content">
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-                <!-- Low-Light Video Enhancement -->
-                <tr bgcolor="#ffffff">
-                    <td style="padding:20px;width:35%;vertical-align:middle">
-                        <img src="./Lin Liu&#39;s Homepage_files/llve.png" width="250">
-                    </td>
-                    <td width="75%" valign="middle">
-                        <p>
-                            <a target="_blank" href="https://arxiv.org/abs/2208.11014">
-                                <papertitle>Low-Light Video Enhancement with Synthetic Event Guidance</papertitle>
-                            </a>
-                            <br>
-                            <b>Lin Liu</b>, Junfeng An, Jianzhuang Liu, Shanxin Yuan, Xiangyu Chen, Wengang Zhou, Houqiang Li, Yanfeng Wang, Qi Tian
-                            <br>
-                            <em>AAAI Conference on Artificial Intelligence (AAAI)</em>, 2023
-                            <br>
-                            [<a target="_blank" href="https://arxiv.org/abs/2208.11014">paper</a>]
-                            [<a target="_blank" href="https://gitee.com/mindspore/models/tree/master/research/cv/LLVE-SEG">code</a>]
-                        </p>
-                    </td>
-                </tr>
-    
-                <!-- TAPE -->
-                <tr bgcolor="#ffffff">
-                    <td style="padding:20px;width:35%;vertical-align:middle">
-                        <img src="./Lin Liu&#39;s Homepage_files/tape.png" width="250">
-                    </td>
-                    <td width="75%" valign="middle">
-                        <p>
-                            <a target="_blank" href="https://arxiv.org/abs/2203.06074v1">
-                                <papertitle>TAPE: Task-Agnostic Prior Embedding for Image Restoration</papertitle>
-                            </a>
-                            <br>
-                            <b>Lin Liu</b>, Lingxi Xie, Xiaopeng Zhang, Shanxin Yuan, Xiangyu Chen, Wengang Zhou, Houqiang Li, Qi Tian
-                            <br>
-                            <em>European Conference on Computer Vision (ECCV)</em>, 2022
-                            <br>
-                            [<a target="_blank" href="https://arxiv.org/abs/2203.06074v1">paper</a>]
-                        </p>
-                    </td>
-                </tr>
-    
-                <!-- SiamTrans -->
-                <tr bgcolor="#ffffff">
-                    <td style="padding:20px;width:35%;vertical-align:middle">
-                        <img src="./Lin Liu&#39;s Homepage_files/siamtrans.png" width="250">
-                    </td>
-                    <td width="75%" valign="middle">
-                        <p>
-                            <a target="_blank" href="https://arxiv.org/abs/2112.09426">
-                                <papertitle>SiamTrans: Zero-Shot Multi-Frame Image Restoration with Pre-Trained Siamese Transformers</papertitle>
-                            </a>
-                            <br>
-                            <b>Lin Liu</b>, Shanxin Yuan, Jianzhuang Liu, Xin Guo, Youliang Yan, Qi Tian
-                            <br>
-                            <em>AAAI Conference on Artificial Intelligence (AAAI)</em>, 2022
-                            <br>
-                            [<a target="_blank" href="https://arxiv.org/abs/2112.09426">paper</a>]
-                        </p>
-                    </td>
-                </tr>
-    
-                <!-- FDNet -->
-                <tr bgcolor="#ffffff">
-                    <td style="padding:20px;width:35%;vertical-align:middle">
-                        <img src="./Lin Liu&#39;s Homepage_files/FDNet.png" width="250">
-                    </td>
-                    <td width="75%" valign="middle">
-                        <p>
-                            <a target="_blank" href="https://arxiv.org/pdf/2011.02055.pdf">
-                                <papertitle>Self-Adaptively Learning to Demoiré from Focused and Defocused Image Pairs</papertitle>
-                            </a>
-                            <br>
-                            <b>Lin Liu</b>, Shanxin Yuan, Jianzhuang Liu, Liping Bao, Gregory Slabaugh, Qi Tian
-                            <br>
-                            <em>Neural Information Processing Systems (NeurIPS)</em>, 2020
-                            <br>
-                            [<a target="_blank" href="https://arxiv.org/pdf/2011.02055.pdf">paper</a>]
-                            [<a target="_blank" href="https://github.com/laulampaul/demoireing_with_focused_and_defocused_images_pairs">code</a>]
-                        </p>
-                    </td>
-                </tr>
-    
-                <!-- WDNet -->
-                <tr bgcolor="#ffffff">
-                    <td style="padding:20px;width:35%;vertical-align:middle">
-                        <img src="./Lin Liu&#39;s Homepage_files/WDNet.png" width="250">
-                    </td>
-                    <td width="75%" valign="middle">
-                        <p>
-                            <a target="_blank" href="https://arxiv.org/abs/2007.07173">
-                                <papertitle>Wavelet-Based Dual-Branch Network for Image Demoireing</papertitle>
-                            </a>
-                            <br>
-                            <b>Lin Liu</b>, Jianzhuang Liu, Shanxin Yuan, Gregory Slabaugh, Ales Leonardis, Wengang Zhou, Qi Tian
-                            <br>
-                            <em>European Conference on Computer Vision (ECCV)</em>, 2020
-                            <br>
-                            [<a target="_blank" href="https://arxiv.org/abs/2007.07173">paper</a>]
-                            [<a target="_blank" href="https://github.com/laulampaul/WDNet_demoire">code</a>]
-                        </p>
-                    </td>
-                </tr>
-    
-                <!-- SGNet -->
-                <tr bgcolor="#ffffff">
-                    <td style="padding:20px;width:35%;vertical-align:middle">
-                        <img src="./Lin Liu&#39;s Homepage_files/SGNet.png" width="250">
-                    </td>
-                    <td width="75%" valign="middle">
-                        <p>
-                            <a target="_blank" href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Liu_Joint_Demosaicing_and_Denoising_With_Self_Guidance_CVPR_2020_paper.pdf">
-                                <papertitle>Joint Demosaicing and Denoising with Self Guidance</papertitle>
-                            </a>
-                            <br>
-                            <b>Lin Liu</b>, Xu Jia, Jianzhuang Liu, Qi Tian
-                            <br>
-                            <em>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>, 2020
-                            <br>
-                            [<a target="_blank" href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Liu_Joint_Demosaicing_and_Denoising_With_Self_Guidance_CVPR_2020_paper.pdf">paper</a>]
-                            [<a target="_blank" href="https://github.com/laulampaul/sgnet">code</a>]
-                        </p>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-
-      </div>
-    </details>
-    
-    <details class="publication-group">
-      <summary>Journal Papers</summary>
-      <div class="publication-content">
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-
-				<!-- RASA -->
-            <tr bgcolor="#ffffff">
-                <td style="padding:20px;width:35%;vertical-align:middle">
-                    <img src="./Lin Liu&#39;s Homepage_files/rasa.png" width="250">
-                </td>
-                <td width="75%" valign="middle">
-                    <p>
-                        <a target="_blank" href="https://arxiv.org/abs/2503.11571">
-                            <papertitle>RASA: Replace Anyone, Say Anything – A Training-Free Framework for Audio-Driven and Universal Portrait Video Editing</papertitle>
-                        </a>
-                        <br>
-                        Tianrui Pan*, <b>Lin Liu</b>✉, Jie Liu✉, Xiaopeng Zhang, Jie Tang, Gangshan Wu, Qi Tian
-                        <br>
-                        <em>Neurocomputing</em>, 2026
-                        <br>
-                        [<a target="_blank" href="https://arxiv.org/abs/2503.11571">paper</a>]
-                        [<a target="_blank" href="https://alice01010101.github.io/RASA/">project</a>]
-                    </p>
-                </td>
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./Lin Liu&#39;s Homepage_files/mask_sampling.png" alt="Mask Sampling">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://arxiv.org/abs/2306.05704">
+                    <papertitle>Exploring Effective Mask Sampling Modeling for Neural Image Compression</papertitle>
+                  </a>
+                  <br>
+                  <b>Lin Liu</b>, Mingming Zhao, Shanxin Yuan, Wei Lyu, Wengang Zhou, Houqiang Li, Yanfeng Wang, Qi Tian
+                  <br>
+                  <em>arXiv preprint</em>, 2023
+                  <br>
+                  [<a target="_blank" href="https://arxiv.org/abs/2306.05704">paper</a>]
+                  [<span>code (coming soon)</span>]
+                </p>
+              </td>
             </tr>
 
-				
-                <!-- Video Demoireing -->
-                <tr bgcolor="#ffffff">
-                    <td style="padding:20px;width:35%;vertical-align:middle">
-                        <img src="./Lin Liu&#39;s Homepage_files/videodemoiretmm.png" width="250">
-                    </td>
-                    <td width="75%" valign="middle">
-                        <p>
-                            <papertitle>Video Demoireing with Deep Temporal Color Embedding and Video-Image Invertible Consistency</papertitle>
-                            <br>
-                            <b>Lin Liu</b>, Junfeng An, Shanxin Yuan, Wengang Zhou, Houqiang Li, Yanfeng Wang, Qi Tian
-                            <br>
-                            <em>IEEE Transactions on Multimedia</em>, 2023
-                            <br>
-                            [<a target="_blank" href="https://ieeexplore.ieee.org/abstract/document/10445438/">paper</a>]
-                        </p>
-                    </td>
-                </tr>
-
-				<!-- Video Demoireing -->
-                <tr bgcolor="#ffffff">
-                    <td style="padding:20px;width:35%;vertical-align:middle">
-                        <img src="./Lin Liu&#39;s Homepage_files/yuanzhou.png" width="250">
-                    </td>
-                    <td width="75%" valign="middle">
-                        <p>
-                            <papertitle>Controllable Relation Disentanglement for Few-Shot Class-Incremental Learning</papertitle>
-                            <br>
-                            Yuan Zhou, Richang Hong, Yanrong Guo, <b>Lin Liu</b>, Shijie Hao, Hanwang Zhang
-                            <br>
-                            <em>IEEE Transactions on Circuits and Systems for Video Technology</em>, 2023
-                            <br>
-                            [<a target="_blank" href="https://arxiv.org/pdf/2403.11070">paper</a>]
-                        </p>
-                    </td>
-                </tr>
-
-				<tr bgcolor="#ffffff">
-                    <td style="padding:20px;width:35%;vertical-align:middle">
-                        <img src="./Lin Liu&#39;s Homepage_files/scireport.png" width="250">
-                    </td>
-                    <td width="75%" valign="middle">
-                        <p>
-                            <papertitle>Joint Channel Estimation and Feedback with Masked Token Transformers in Massive MIMO Systems</papertitle>
-                            <br>
-                            Mei Yin, Mingming Zhao, <b>Lin Liu✉</b>, Lifu Liu
-                            <br>
-                            <em>Scientific Reports</em>, 2025
-                            <br>
-							[<a target="_blank" href="https://www.researchsquare.com/article/rs-6717894/v1">paper</a>]
-                            
-                        </p>
-                    </td>
-                </tr>
-				
-                <!-- Learning Frequency Domain -->
-                <tr bgcolor="#ffffff">
-                    <td style="padding:20px;width:35%;vertical-align:middle">
-                        <img src="./Lin Liu&#39;s Homepage_files/mbcnn.png" width="250">
-                    </td>
-                    <td width="75%" valign="middle">
-                        <p>
-                            <a target="_blank" href="https://ieeexplore.ieee.org/abstract/document/9547736">
-                                <papertitle>Learning Frequency Domain Priors for Image Demoireing</papertitle>
-                            </a>
-                            <br>
-                            Bolun Zheng, Shanxin Yuan, Chenggang Yan, Xiang Tian, Jiyong Zhang, Yaoqi Sun, <b>Lin Liu</b>, Ales Leonardis, Greg Slabaugh
-                            <br>
-                            <em>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</em>, 2021
-                            <br>
-                            [<a target="_blank" href="https://ieeexplore.ieee.org/abstract/document/9547736">paper</a>]
-                            [<a target="_blank" href="https://github.com/zhenngbolun/Learnbale_Bandpass_Filter">code</a>]
-                        </p>
-                    </td>
-                </tr>
-            </tbody>
+          </tbody>
         </table>
       </div>
     </details>
-    </div>
+
+    <!-- 2022 -->
+    <details class="publication-group pub-year-group">
+      <summary>
+        <span class="pub-summary-title">
+          2022
+          <span class="pub-count-badge">5</span>
+        </span>
+      </summary>
+      <div class="publication-content">
+        <table class="pub-table">
+          <tbody>
+
+            <!-- TAPE -->
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./Lin Liu&#39;s Homepage_files/tape.png" alt="TAPE">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://arxiv.org/abs/2203.06074v1">
+                    <papertitle>TAPE: Task-Agnostic Prior Embedding for Image Restoration</papertitle>
+                  </a>
+                  <br>
+                  <b>Lin Liu</b>, Lingxi Xie, Xiaopeng Zhang, Shanxin Yuan, Xiangyu Chen, Wengang Zhou, Houqiang Li, Qi Tian
+                  <br>
+                  <em>European Conference on Computer Vision (ECCV)</em>, 2022
+                  <br>
+                  [<a target="_blank" href="https://arxiv.org/abs/2203.06074v1">paper</a>]
+                </p>
+              </td>
+            </tr>
+
+            <!-- SiamTrans -->
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./Lin Liu&#39;s Homepage_files/siamtrans.png" alt="SiamTrans">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://arxiv.org/abs/2112.09426">
+                    <papertitle>SiamTrans: Zero-Shot Multi-Frame Image Restoration with Pre-Trained Siamese Transformers</papertitle>
+                  </a>
+                  <br>
+                  <b>Lin Liu</b>, Shanxin Yuan, Jianzhuang Liu, Xin Guo, Youliang Yan, Qi Tian
+                  <br>
+                  <em>AAAI Conference on Artificial Intelligence (AAAI)</em>, 2022
+                  <br>
+                  [<a target="_blank" href="https://arxiv.org/abs/2112.09426">paper</a>]
+                </p>
+              </td>
+            </tr>
+
+            <!-- HRInversion -->
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./homepage_img/hrinversion.png" alt="HRInversion">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://ieeexplore.ieee.org/document/9953153">
+                    <papertitle>HRInversion: High-Resolution GAN Inversion for Cross-Domain Image Synthesis</papertitle>
+                  </a>
+                  <br>
+                  Peng Zhou, Lingxi Xie, Bingbing Ni, <b>Lin Liu</b>, Qi Tian
+                  <br>
+                  <em>IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)</em>, 2022
+                  <br>
+                  [<a target="_blank" href="https://ieeexplore.ieee.org/document/9953153">paper</a>]
+                  [<a target="_blank" href="https://github.com/PeterouZh/HRInversion">code</a>]
+                </p>
+              </td>
+            </tr>
+
+            <!-- NTIRE 2022 HDR -->
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./homepage_img/ntire22_hdr.png" alt="NTIRE 2022 HDR Challenge">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://openaccess.thecvf.com/content/CVPR2022W/NTIRE/html/Perez-Pellitero_NTIRE_2022_Challenge_on_High_Dynamic_Range_Imaging_Methods_and_CVPRW_2022_paper.html">
+                    <papertitle>NTIRE 2022 Challenge on High Dynamic Range Imaging: Methods and Results</papertitle>
+                  </a>
+                  <br>
+                  Eduardo Pérez-Pellitero, Sibi Catley-Chandar, Richard Shaw, Aleš Leonardis, Radu Timofte, ..., <b>Lin Liu</b>, ...
+                  <br>
+                  <em>IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)</em>, 2022
+                  <br>
+                  [<a target="_blank" href="https://openaccess.thecvf.com/content/CVPR2022W/NTIRE/html/Perez-Pellitero_NTIRE_2022_Challenge_on_High_Dynamic_Range_Imaging_Methods_and_CVPRW_2022_paper.html">paper</a>]
+                </p>
+              </td>
+            </tr>
+
+            <!-- NTIRE 2022 Night Photography -->
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./homepage_img/ntire22_night.png" alt="NTIRE 2022 Night Photography Rendering">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://openaccess.thecvf.com/content/CVPR2022W/NTIRE/html/Ershov_NTIRE_2022_Challenge_on_Night_Photography_Rendering_CVPRW_2022_paper.html">
+                    <papertitle>NTIRE 2022 Challenge on Night Photography Rendering</papertitle>
+                  </a>
+                  <br>
+                  Egor Ershov, Alex Savchik, Denis Shepelev, Nikola Banić, Michael S. Brown, Radu Timofte, ..., <b>Lin Liu</b>, ...
+                  <br>
+                  <em>IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)</em>, 2022
+                  <br>
+                  [<a target="_blank" href="https://openaccess.thecvf.com/content/CVPR2022W/NTIRE/html/Ershov_NTIRE_2022_Challenge_on_Night_Photography_Rendering_CVPRW_2022_paper.html">paper</a>]
+                </p>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <!-- 2021 -->
+    <details class="publication-group pub-year-group">
+      <summary>
+        <span class="pub-summary-title">
+          2021
+          <span class="pub-count-badge">1</span>
+        </span>
+      </summary>
+      <div class="publication-content">
+        <table class="pub-table">
+          <tbody>
+
+            <!-- Learning Frequency Domain Priors -->
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./Lin Liu&#39;s Homepage_files/mbcnn.png" alt="Learning Frequency Domain Priors for Image Demoireing">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://ieeexplore.ieee.org/abstract/document/9547736">
+                    <papertitle>Learning Frequency Domain Priors for Image Demoireing</papertitle>
+                  </a>
+                  <br>
+                  Bolun Zheng, Shanxin Yuan, Chenggang Yan, Xiang Tian, Jiyong Zhang, Yaoqi Sun, <b>Lin Liu</b>, Ales Leonardis, Greg Slabaugh
+                  <br>
+                  <em>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</em>, 2021
+                  <br>
+                  [<a target="_blank" href="https://ieeexplore.ieee.org/abstract/document/9547736">paper</a>]
+                  [<a target="_blank" href="https://github.com/zhenngbolun/Learnbale_Bandpass_Filter">code</a>]
+                </p>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <!-- 2020 -->
+    <details class="publication-group pub-year-group">
+      <summary>
+        <span class="pub-summary-title">
+          2020
+          <span class="pub-count-badge">3</span>
+        </span>
+      </summary>
+      <div class="publication-content">
+        <table class="pub-table">
+          <tbody>
+
+            <!-- FDNet -->
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./Lin Liu&#39;s Homepage_files/FDNet.png" alt="FDNet">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://arxiv.org/pdf/2011.02055.pdf">
+                    <papertitle>Self-Adaptively Learning to Demoiré from Focused and Defocused Image Pairs</papertitle>
+                  </a>
+                  <br>
+                  <b>Lin Liu</b>, Shanxin Yuan, Jianzhuang Liu, Liping Bao, Gregory Slabaugh, Qi Tian
+                  <br>
+                  <em>Neural Information Processing Systems (NeurIPS)</em>, 2020
+                  <br>
+                  [<a target="_blank" href="https://arxiv.org/pdf/2011.02055.pdf">paper</a>]
+                  [<a target="_blank" href="https://github.com/laulampaul/demoireing_with_focused_and_defocused_images_pairs">code</a>]
+                </p>
+              </td>
+            </tr>
+
+            <!-- WDNet -->
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./Lin Liu&#39;s Homepage_files/WDNet.png" alt="WDNet">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://arxiv.org/abs/2007.07173">
+                    <papertitle>Wavelet-Based Dual-Branch Network for Image Demoireing</papertitle>
+                  </a>
+                  <br>
+                  <b>Lin Liu</b>, Jianzhuang Liu, Shanxin Yuan, Gregory Slabaugh, Ales Leonardis, Wengang Zhou, Qi Tian
+                  <br>
+                  <em>European Conference on Computer Vision (ECCV)</em>, 2020
+                  <br>
+                  [<a target="_blank" href="https://arxiv.org/abs/2007.07173">paper</a>]
+                  [<a target="_blank" href="https://github.com/laulampaul/WDNet_demoire">code</a>]
+                </p>
+              </td>
+            </tr>
+
+            <!-- SGNet -->
+            <tr>
+              <td class="pub-img-cell">
+                <img src="./Lin Liu&#39;s Homepage_files/SGNet.png" alt="SGNet">
+              </td>
+              <td class="pub-info-cell">
+                <p>
+                  <a target="_blank" href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Liu_Joint_Demosaicing_and_Denoising_With_Self_Guidance_CVPR_2020_paper.pdf">
+                    <papertitle>Joint Demosaicing and Denoising with Self Guidance</papertitle>
+                  </a>
+                  <br>
+                  <b>Lin Liu</b>, Xu Jia, Jianzhuang Liu, Qi Tian
+                  <br>
+                  <em>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>, 2020
+                  <br>
+                  [<a target="_blank" href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Liu_Joint_Demosaicing_and_Denoising_With_Self_Guidance_CVPR_2020_paper.pdf">paper</a>]
+                  [<a target="_blank" href="https://github.com/laulampaul/sgnet">code</a>]
+                </p>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+  </div>
 
 
 
@@ -1195,6 +1755,43 @@
       }
       updateActiveNavigation();
     });
+
+    // Research-direction filter pills for Recent Papers (2025-2026)
+    const filterButtons = document.querySelectorAll("#pub-recent .pub-filter-btn");
+    const subgroups = document.querySelectorAll("#pub-recent .publication-subgroup");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.getAttribute("data-category");
+        filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        subgroups.forEach((group) => {
+          const matches = selected === "all" || group.getAttribute("data-category") === selected;
+          group.classList.toggle("is-hidden", !matches);
+          if (matches) {
+            group.open = true;
+          }
+        });
+      });
+    });
+
+    // Expand / Collapse all earlier year groups
+    const toggleAllYearsBtn = document.getElementById("toggleAllYearsBtn");
+    const yearGroups = Array.from(document.querySelectorAll("#publications .pub-year-group"));
+    function syncToggleAllBtn() {
+      if (!toggleAllYearsBtn || !yearGroups.length) return;
+      const allOpen = yearGroups.every((g) => g.open);
+      toggleAllYearsBtn.textContent = allOpen ? "Collapse Earlier Years" : "Expand All Years";
+    }
+    if (toggleAllYearsBtn && yearGroups.length) {
+      toggleAllYearsBtn.addEventListener("click", () => {
+        const shouldOpen = !yearGroups.every((g) => g.open);
+        yearGroups.forEach((g) => {
+          g.open = shouldOpen;
+        });
+        syncToggleAllBtn();
+      });
+      yearGroups.forEach((g) => g.addEventListener("toggle", syncToggleAllBtn));
+      syncToggleAllBtn();
+    }
 
     updateActiveNavigation();
   });
